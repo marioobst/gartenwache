@@ -100,3 +100,9 @@ Mario bringt Idee, Richtung und Entscheidungen ein und übernimmt Verantwortung.
 Programmcode: [MIT](LICENSE). Bilddateien, Namen und persönlichkeitsbezogene Motive: [gesonderte Hinweise](ASSET-LICENSE.md). Die Asset-Briefe und das verwendete integrierte Imagegen-Werkzeug sind in [docs/ART.md](docs/ART.md) dokumentiert.
 
 Neue Karten, Pflanzenideen oder barriereärmere Bedienung sind willkommen. Bitte bei Pull Requests die Tests und `npm run check` ausführen, Änderungen erklären und fremde Quellen benennen. Öffentlich gemeldete Ableger können in [docs/SHOWCASE.md](docs/SHOWCASE.md) aufgenommen werden. Es gibt dafür keine automatische Spielererfassung und keine automatische Nachricht an die Entwickler der Recherchevorlagen.
+
+## Gemeinsame Spieleübersicht und Footer
+
+Seit dem 27. November 2026 verbindet obst.party das Obstfangspiel und Gartenwache. Der neue gemeinsame Footer erscheint auf allen Spiel-, Informations- und Fehlerseiten; ein zusätzlicher Rückweg steht im Kopfbereich. Die rechtlichen Links bleiben bei den Informationen des jeweiligen Angebots.
+
+`src/footer.mjs` und `src/footer.css` sind identisch im [obst-party-Repository](https://github.com/marioobst/obst-party) enthalten. Bei Änderungen beide Kopien übernehmen; die Builds benötigen keine Verbindung zum jeweils anderen Checkout. Der Footer ist statisches HTML und funktioniert ohne JavaScript.
