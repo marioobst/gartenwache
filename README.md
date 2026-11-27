@@ -29,7 +29,7 @@ Die kleinen Gäste laufen zu Deinen Beeten. Jeder durchgelassene Besucher kostet
 
 **Bedienung:** 1–4 wählt eine Pflanze. Tab erreicht alle Bauplätze und Bedienelemente. Leertaste startet oder pausiert, wenn kein anderes Bedienelement fokussiert ist. Escape pausiert. Fensterwechsel und geöffnete Dialoge pausieren eine laufende Welle. Fortsetzen geschieht bewusst. Das Tempo lässt sich zwischen 1× und 2× wechseln.
 
-**Auf dem Handy:** Die Pflanzenkarten stehen unter dem Garten. Der Wellenstart bleibt am unteren Bildschirmrand erreichbar. Bauplätze haben mindestens 44 × 44 CSS-Pixel große Berührungsflächen. Es ist kein Ziehen und keine Hover-Geste erforderlich.
+**Auf dem Handy:** Die Pflanzenkarten stehen unter dem Garten. Die Haupttaste bleibt am unteren Bildschirmrand erreichbar und wechselt während einer Welle zur Pause beziehungsweise zum Fortsetzen. Bauplätze haben mindestens 44 × 44 CSS-Pixel große Berührungsflächen. Es ist kein Ziehen und keine Hover-Geste erforderlich.
 
 ## Lokal entwickeln
 
