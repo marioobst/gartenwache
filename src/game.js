@@ -5,6 +5,7 @@ import {openDialog} from './site.js';
 const $=id=>document.getElementById(id);
 let game=new GardenGame(),selectedType='sunflower',selectedPad=null,speed=1,last=0,time=0,uiClock=0,uiKey='',audio=null,soundOn=false,renderPaused=false;
 const renderer=new GardenRenderer($('garden-canvas'));
+const visitorPlurals={snail:'Schnecken',aphid:'Blattläuse',beetle:'Käfer',moth:'Nachtfalter',baron:'Schneckenbarone'};
 const descriptions={sunflower:['Eine sonnige Begrüßung.','Schickt gezielt Sonnenkerne auf die Reise. Zuverlässig am Boden und in der Luft.'],lavender:['Ein Duft zum Durchatmen.','Duftwolken bremsen Schnecken, Käfer und Blattläuse. Deine anderen Pflanzen gewinnen wertvolle Zeit.'],sprinkler:['Ein kleiner Sommerregen.','Ein Spritzer für die ganze Gruppe. Besonders stark gegen dichte Besucherreihen am Boden.'],hive:['Die fleißigste Nachbarschaft.','Zwei flinke Bienen helfen gleichzeitig. Große Reichweite und besonders gut gegen Nachtfalter.']};
 function announce(text){$('game-status').textContent=text;}
 function sound(kind){if(!soundOn)return;try{if(!audio)audio=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='repel'?660:kind==='escape'?160:kind==='build'?440:kind==='won'?880:330,t);o.frequency.exponentialRampToValueAtTime(kind==='escape'?90:kind==='won'?1320:550,t+.13);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.025,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.23);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.25);}catch{}}
@@ -68,7 +69,7 @@ function handleEvents(){
   const events=game.drainEvents();renderer.addEvents(events);
   for(const e of events){
     if(['build','upgrade','repel','escape','won'].includes(e.type))sound(e.type);
-    if(e.type==='wave')announce(`Welle ${e.wave} beginnt. ${waveInfo(e.wave).map(v=>`${v.count} ${v.name}`).join(', ')}.`);
+    if(e.type==='wave')announce(`Welle ${e.wave} beginnt. ${waveInfo(e.wave).map(v=>`${v.count} ${v.count===1?v.name:visitorPlurals[v.type]}`).join(', ')}.`);
     if(e.type==='clear')announce(`Welle ${e.wave} geschafft. Du hast ${game.coins} Sonnenlicht und ${game.health} Gartenglück.`);
     if(e.type==='escape')announce(`Ein Gartenbesucher hat das Beet erreicht. Noch ${game.health} Gartenglück.`);
     if(e.type==='won'){
