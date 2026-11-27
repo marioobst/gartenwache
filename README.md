@@ -9,6 +9,12 @@ Ein eigenständiges, botanisches Tower-Defense-Spiel von **Mario & Aik**. Sonnen
 - Hosting: **ausschließlich Cloudflare Workers**, mit statischen Assets.
 - Veröffentlichungsstand und beobachtete Prüfungen: [docs/RELEASE.md](docs/RELEASE.md).
 
+## Echte Spielansichten
+
+![Gartenwache im Desktop-Browser](docs/screenshot-desktop.jpg)
+
+[Spielansicht bei 390 Pixeln Handybreite](docs/screenshot-mobile.jpg). Die Bilder zeigen die veröffentlichte Website im integrierten Browser. Die gemalten Mario-&-Aik-Motive sind davon getrennte künstlerische Illustrationen.
+
 ## Spielen
 
 1. Wähle einen Pflanzen-Verteidiger.
