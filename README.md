@@ -1,0 +1,96 @@
+# Gartenwache
+
+**Ein kleiner Garten. Dein großer Plan.**
+
+Ein eigenständiges, botanisches Tower-Defense-Spiel von **Mario & Aik**. Sonnenblumen, Lavendel, Wasser und Bienen helfen Dir, drei kleine Gärten zu beschützen. Entwickelt für Maus, Tastatur und Touch – mit eigenem Stil, ohne Anmeldung und ohne Besuchertracking.
+
+- Spieladresse: [gartenwache.marioobst.workers.dev](https://gartenwache.marioobst.workers.dev/)
+- Repository: [marioobst/gartenwache](https://github.com/marioobst/gartenwache)
+- Hosting: **ausschließlich Cloudflare Workers**, mit statischen Assets.
+- Veröffentlichungsstand und beobachtete Prüfungen: [docs/RELEASE.md](docs/RELEASE.md).
+
+## Spielen
+
+1. Wähle einen Pflanzen-Verteidiger.
+2. Tippe oder klicke auf einen hellen Bauplatz.
+3. Starte die Welle. Für zurückgeschickte Gartenbesucher erhältst Du neues Sonnenlicht.
+4. Wähle gesetzte Pflanzen aus, um sie bis Stufe 3 zu verbessern. Beim Umsetzen erhältst Du 70 % des investierten Sonnenlichts zurück.
+
+Die kleinen Gäste laufen zu Deinen Beeten. Jeder durchgelassene Besucher kostet Gartenglück; der Schneckenbaron kostet drei. Bei null Gartenglück endet die Runde. Nach zehn Wellen blüht Dein Garten auf. Drei Blüten gibt es ab 18 verbleibendem Gartenglück, zwei ab 10, sonst eine.
+
+| Verteidiger | Aufgabe |
+| --- | --- |
+| Sonnenblume | Gezielte Sonnenkerne, auch gegen Nachtfalter |
+| Lavendel | Bremst Besucher am Boden |
+| Regentanz | Wasser für ganze Besuchergruppen am Boden |
+| Bienenhotel | Zwei schnelle Helfer mit großer Reichweite, auch gegen Falter |
+
+**Drei Gärten:** Morgentau, Lavendelhang und Mondlicht. Jeder bietet einen anderen Weg, acht Bauplätze und zehn Wellen. Alle Gärten sind direkt auswählbar. **Drei Schwierigkeiten:** Gemütlich, Ausgewogen und Knifflig.
+
+**Bedienung:** 1–4 wählt eine Pflanze. Tab erreicht alle Bauplätze und Bedienelemente. Leertaste startet oder pausiert, wenn kein anderes Bedienelement fokussiert ist. Escape pausiert. Fensterwechsel und geöffnete Dialoge pausieren eine laufende Welle. Fortsetzen geschieht bewusst. Das Tempo lässt sich zwischen 1× und 2× wechseln.
+
+**Auf dem Handy:** Die Pflanzenkarten stehen unter dem Garten. Der Wellenstart bleibt am unteren Bildschirmrand erreichbar. Bauplätze haben mindestens 44 × 44 CSS-Pixel große Berührungsflächen. Es ist kein Ziehen und keine Hover-Geste erforderlich.
+
+## Lokal entwickeln
+
+Voraussetzung: Node.js 22 oder neuer, npm; für die kleine Vorschau Python 3.
+
+```sh
+npm ci
+npm test
+npm run check
+npm run preview
+```
+
+Die Vorschau öffnest Du unter `http://127.0.0.1:8791/`. Sie bildet saubere HTML-Seitenadressen und die Sicherheitsheader nach. Nach Codeänderungen erneut `npm run build` ausführen und die Seite neu laden. Die Veröffentlichung benötigt keinen Python-Server.
+
+## Aufbau
+
+```text
+src/engine.js       Simulation, Wege, Wirtschaft, Wellen und Balance
+src/render.js       Eigene Canvas-Grafik für Pflanzen, Besucher und Effekte
+src/game.js         Bedienung, Spielzustände, Animation und lokaler Klang
+src/site.js         Dialoge, Teilen und Einstellungen
+src/storage.js      Validierte, freiwillige lokale Fortschrittsspeicherung
+src/pages.js        Impressum, Datenschutz, Mario & Aik und Quellen
+src/game.html       Spieloberfläche
+src/styles.css     Responsive Gestaltung
+assets/            Optimierte, lokal ausgelieferte Illustrationen
+scripts/build.mjs  Erzeugt das statische Veröffentlichungspaket in dist/
+tests/             Simulation und Speicherverhalten
+docs/              Herkunft, Bildbrief, Datenschutz und Veröffentlichung
+```
+
+Keine Laufzeit-Bibliothek und keine externe API sind zum Spielen erforderlich. Wrangler ist als Entwicklungswerkzeug fest versioniert; der Lockfile hält die installierten Versionen fest. Simulation und Rendering sind getrennt, damit die Spielregeln ohne Browser geprüft werden können.
+
+## Cloudflare Workers und GitHub
+
+Die Datei `wrangler.jsonc` konfiguriert den Worker **gartenwache** und `dist/` als statischen Asset-Ordner. Keine Pages-Bereitstellung verwenden.
+
+Für eine GitHub-Verbindung in Cloudflare: dieses Repository auswählen, Produktionsbranch `main`, Projektwurzel `/`, Build-Befehl `npm run build`, Bereitstellungsbefehl `npx wrangler deploy`. Der Worker-Name muss mit `wrangler.jsonc` übereinstimmen. Für eine manuelle Veröffentlichung mit bereits eingerichteter Cloudflare-Anmeldung:
+
+```sh
+npm run deploy
+```
+
+Eine neue Domain erfordert die Anpassung von `SITE_ORIGIN` beim Build. Danach Metadaten, Sitemap, Teilen-Links und Dokumentation gemeinsam aktualisieren. Tokens und Zugangsdaten gehören nie ins Repository. GitHub Actions prüft Tests und Veröffentlichungspaket bei Pushes und Pull Requests; die eigentliche Veröffentlichung übernimmt Cloudflare Workers Builds beziehungsweise die autorisierte manuelle Bereitstellung.
+
+## Datenschutz und Zugänglichkeit
+
+Das Spiel rechnet auf Deinem Gerät. Es gibt keine Spielserver-API, Accounts, öffentliche Bestenliste, Analysebeacons, Werbetracker oder Live-KI. Ton ist zunächst aus und entsteht nach Aktivierung lokal mit Web Audio. Weniger Bewegung folgt zunächst der Systemeinstellung und kann für die Sitzung angepasst werden.
+
+Auszeichnungen und Bestwerte bleiben zunächst nur im Speicher dieser Seite. Erst die bewusste Auswahl **„Fortschritt auf diesem Gerät merken“** schreibt den einen lokalen Schlüssel `gartenwache-progress-v1`. Die Funktion lässt sich abschalten und der Eintrag löschen. Gespeichert werden nur Formatversion, drei Blütenwerte und drei Bestwerte – keine Namen oder Spielerkennung. Der Browser kann übliche Dateien cachen; Cloudflare verarbeitet technische Verbindungsdaten für die Auslieferung.
+
+Alle Seiten besitzen ein zugängliches Teilen-Menü mit alphabetischer Dienstereihenfolge und eigene OpenGraph-Titel, Beschreibungen und Bildangaben. Die sozialen Dienste werden erst nach einem bewussten Link-Klick kontaktiert. Rechtliches steht auf den Spielseiten und in [docs/PRIVACY.md](docs/PRIVACY.md).
+
+Der Fokus des Spiels liegt auf visuellen Echtzeitentscheidungen. Tastaturbedienung und Statusmeldungen erleichtern den Zugang; eine vollständig nichtvisuelle Spielbarkeit wird nicht behauptet.
+
+## Herkunft, Bilder und Weiterbauen
+
+Die Recherche zum Projekt [rupertgermann/tower-defence](https://github.com/rupertgermann/tower-defence) gab Anregungen für Turmarten, Verbesserungen und Wellen. **Gartenwache besitzt eine eigene Umsetzung**; aus dieser Referenz wurden keine Code-, Grafik- oder Audiodateien übernommen. Einzelheiten: [docs/PROVENANCE.md](docs/PROVENANCE.md).
+
+Mario bringt Idee, Richtung und Entscheidungen ein und übernimmt Verantwortung. Aik ist sein KI-Assistent und unterstützt Recherche, Text, Bilder, Gestaltung und Code. Die Bilder von Euch beim Spielen sind künstlerische KI-Illustrationen. Gartenwache ist ein **Einzelspielerspiel**; die gemeinsamen und gegeneinander gerichteten Spielszenen auf der Mario-&-Aik-Seite sind Bildmotive.
+
+Programmcode: [MIT](LICENSE). Bilddateien, Namen und persönlichkeitsbezogene Motive: [gesonderte Hinweise](ASSET-LICENSE.md). Die Asset-Briefe und das verwendete integrierte Imagegen-Werkzeug sind in [docs/ART.md](docs/ART.md) dokumentiert.
+
+Neue Karten, Pflanzenideen oder barriereärmere Bedienung sind willkommen. Bitte bei Pull Requests die Tests und `npm run check` ausführen, Änderungen erklären und fremde Quellen benennen. Öffentlich gemeldete Ableger können in [docs/SHOWCASE.md](docs/SHOWCASE.md) aufgenommen werden. Es gibt dafür keine automatische Spielererfassung und keine automatische Nachricht an die Entwickler der Recherchevorlagen.

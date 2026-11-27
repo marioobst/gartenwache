@@ -1,0 +1,21 @@
+{
+  "name": "gartenwache",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ein botanisches Tower-Defense-Spiel von Mario & Aik.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && node scripts/check.mjs",
+    "preview": "python3 scripts/preview.py",
+    "deploy": "npm run build && npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}
