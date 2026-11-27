@@ -39,3 +39,7 @@
 Ein echtes Android- oder iOS-Gerät wurde nicht verwendet; die mobile Prüfung erfolgte über die Browser-Viewport-Einstellung. Das native Geräte-Teilen-Menü hängt von Browser und Betriebssystem ab; seine Erfolg-, Abbruch- und Fehlerpfade sind zusätzlich je Plattform manuell zu prüfen. Eine vollständig nichtvisuelle Bedienbarkeit wird nicht behauptet.
 
 Ein separater technischer HTTP-Abruf außerhalb des Browsers erhielt HTTP 403. Die Website wurde deshalb über den vorgesehenen integrierten Browser geprüft; Sicherheitsfunktionen des Hostings wurden für diesen Abruf nicht abgeschwächt. Die Sicherheitsheader und CSP-Hashes sind im Veröffentlichungspaket automatisiert geprüft. Es wird kein erfolgreicher externer Header-Abruf behauptet.
+
+## Spieleübersicht und gemeinsamer Footer
+
+27. November 2026: Verlinkung von [obst.party](https://obst.party/) aus der Hauptnavigation, zusätzlich ein auf dem Handy sichtbarer Rückweg. Identischer verspielter Footer wie in der Spieleübersicht auf allen sechs HTML-Seiten, einschließlich Fehlerseite. `npm run check` nach der Änderung erfolgreich. Browserprüfung bei 390 Pixeln: kein horizontaler Überlauf und Bauplätze weiterhin 44 Pixel. Keine Änderung an Spielregeln oder Fortschrittsspeicherung. Quelle für die Übersicht: [marioobst/obst-party](https://github.com/marioobst/obst-party).
