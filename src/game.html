@@ -1,0 +1,38 @@
+<main id="main" class="game-shell">
+  <div class="garden-heading">
+    <div><p class="eyebrow">EIN KLEINER GARTEN. DEINE GROSSE WACHE.</p><h1 id="garden-name">Morgentau<span>.</span></h1></div>
+    <button class="subtle-button" id="choose-garden" type="button"><span aria-hidden="true">❧</span> Gärten entdecken</button>
+  </div>
+  <div class="game-layout">
+    <section class="play-area" aria-label="Dein Garten">
+      <div class="garden-hud">
+        <div><span class="hud-icon gold" aria-hidden="true">☀</span><span><small>Sonnenlicht</small><strong id="coins">185</strong></span></div>
+        <div><span class="hud-icon pink" aria-hidden="true">♡</span><span><small>Gartenglück</small><strong id="health">20 <em>/ 20</em></strong></span></div>
+        <div><span class="hud-icon mint" aria-hidden="true">≋</span><span><small>Welle</small><strong id="wave">0 <em>/ 10</em></strong></span></div>
+      </div>
+      <div class="board-frame" id="board-frame">
+        <canvas id="garden-canvas" width="1000" height="1000" aria-label="Garten mit verschlungenem Weg. Baue Verteidiger auf den markierten Bauplätzen."></canvas>
+        <div id="build-pads" aria-label="Bauplätze"></div>
+        <div class="board-badge"><span class="sun-symbol" aria-hidden="true">✺</span><span id="garden-tag">Der erste Gartentag</span></div>
+        <div class="board-legend" id="board-legend">Wähle eine Pflanze. Tippe auf einen Bauplatz.</div>
+        <div class="board-message" id="board-message" hidden><div><span class="eyebrow" id="message-eyebrow">EIN MOMENT IM GRÜNEN</span><h2 id="message-title">Gartenpause.</h2><p id="message-body">Deine Pflanzen warten auf Dich.</p><div id="medals" aria-label="Auszeichnung"></div><button class="primary-button" id="message-action" type="button">Weiterspielen</button><button class="subtle-button" id="message-secondary" type="button" hidden>Gärten ansehen</button></div></div>
+      </div>
+      <div class="board-toolbar"><p id="wave-description">Zuerst kommen 6 gemütliche Schnecken.</p><div class="play-controls"><button type="button" id="pause-game" aria-label="Spiel pausieren" disabled>Ⅱ</button><button type="button" id="game-speed" aria-label="Spieltempo: einfach">1×</button></div></div>
+    </section>
+    <aside class="plant-panel" aria-label="Pflanzen und Gartenstrategie">
+      <div class="panel-heading"><p class="eyebrow">DEIN GRÜNES TEAM</p><h2>Kleine Pflanzen.<br> Große Pläne.</h2></div>
+      <div class="tower-options" id="tower-options"></div>
+      <section class="plant-details" id="plant-details" aria-label="Ausgewählte Pflanze">
+        <p class="detail-kicker" id="detail-kicker">SONNENBLUME · STUFE 1</p><h3 id="detail-name">Eine sonnige Begrüßung.</h3><p id="detail-description">Schickt gezielt Sonnenkerne auf die Reise. Zuverlässig am Boden und in der Luft.</p>
+        <div class="plant-stats"><span>Reichweite<strong id="detail-range">210</strong></span><span>Stärke<strong id="detail-damage">6</strong></span></div>
+        <div class="upgrade-controls" id="upgrade-controls" hidden><button type="button" class="primary-button" id="upgrade-tower">Verbessern</button><button type="button" class="text-button" id="sell-tower">Pflanze umsetzen</button></div>
+      </section>
+      <button class="primary-button wave-button" id="start-wave" type="button"><span aria-hidden="true">▷</span> Welle 1 starten</button>
+      <p class="tactical-note" id="tactical-note">Dein erster Zug: zwei Sonnenblumen an den Weg setzen.</p>
+      <div class="mini-guide"><span aria-hidden="true">✧</span><p>Ein Spiel mit Köpfchen.<br>Und ein bisschen Gartenglück.</p><button class="text-button" id="open-help" type="button">So geht’s</button></div>
+    </aside>
+  </div>
+  <p id="game-status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<dialog id="gardens-dialog" class="garden-dialog" aria-labelledby="gardens-title"><div class="dialog-top"><div><p class="eyebrow">DREI ORTE ZUM AUFBLÜHEN</p><h2 id="gardens-title">Dein nächster Garten.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Gartenauswahl schließen">×</button></div><div class="garden-choices" id="garden-choices"></div><fieldset class="difficulty-options"><legend>Wie möchtest Du spielen?</legend><label><input type="radio" name="difficulty" value="calm"> Gemütlich</label><label><input type="radio" name="difficulty" value="normal" checked> Ausgewogen</label><label><input type="radio" name="difficulty" value="hard"> Knifflig</label></fieldset><p class="dialog-note">Jeder Garten hat 10 Wellen. Eine neue Auswahl beginnt eine frische Runde. Deine besten Auszeichnungen und Punkte zählen je Garten.</p></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><div><p class="eyebrow">WILLKOMMEN BEI DER GARTENWACHE</p><h2 id="help-title">Lass Deinen Plan wachsen.</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Anleitung schließen">×</button></div><div class="help-steps"><section><span>1</span><div><h3>Pflanze wählen</h3><p>Wähle rechts oder unter dem Garten einen Verteidiger. Sonnenlicht ist Dein Baubudget.</p></div></section><section><span>2</span><div><h3>Bauplatz antippen</h3><p>Die hellen Kreise zeigen, wo Deine Pflanzen wachsen können. Ein Ring zeigt ihre Reichweite. Tippe auf eine gesetzte Pflanze, um sie zu verbessern.</p></div></section><section><span>3</span><div><h3>Welle starten</h3><p>Die kleinen Besucher folgen dem Weg zu Deinen Beeten. Deine Pflanzen scheuchen sie zurück. Jeder durchgelassene Gast kostet Gartenglück.</p></div></section></div><div class="callout"><strong>Ein guter Mix macht den Garten stark.</strong><p>Lavendel verlangsamt Bodenbesucher. Regentanz erreicht Gruppen. Sonnenblumen und Bienen treffen auch Nachtfalter. Der Schneckenbaron kommt in Welle 10.</p></div><p class="dialog-note">Tastatur: 1–4 wählt eine Pflanze, Tab erreicht die Bauplätze. Leertaste startet die Welle oder pausiert; Escape pausiert. Ton ist anfangs aus. Beim Verlassen des Fensters pausiert das Spiel automatisch.</p><button class="primary-button" type="button" data-close-dialog>Ab in den Garten</button></dialog>
