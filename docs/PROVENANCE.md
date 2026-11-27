@@ -28,7 +28,7 @@ Die dort sichtbaren Referenzbilder:
 
 Laut Herkunftsangabe der Referenzseite stammen die ursprünglichen Illustrationen aus Marios Journal, wurden auf evolution.surf verwendet und für Mishmash mit KI weiterbearbeitet. Mario erscheint als Mensch mit roter Brille und kurzem grauem Bart; Aik als facettierte blau-weiße geometrische Figur mit freundlichen Augen.
 
-Für Gartenwache sind folgende neue Illustrationen vorgesehen:
+Für Gartenwache wurden folgende neue Illustrationen erstellt:
 
 | Datei | Gegenstand |
 | --- | --- |
@@ -37,8 +37,9 @@ Für Gartenwache sind folgende neue Illustrationen vorgesehen:
 | `aik-garden.webp` | Aik allein beim Spielen |
 | `together-garden.webp` | Mario und Aik gemeinsam an einem Spiel |
 | `versus-garden.webp` | Freundliches fiktives Duell |
+| `og-game.jpg` | Eigenes Gartenwache-Social-Cover |
 
-Die neuen Varianten entstehen mit dem integrierten Imagegen-Werkzeug anhand der Figurenreferenzen, unter gestalterischer Leitung von Mario. Sie sind künstlerische KI-Illustrationen, keine dokumentarischen Aufnahmen. Die Bilder erzählen von Zusammenarbeit und Spielfreude; Gartenwache selbst ist ein Einzelspielerspiel. Aik ist kein live zugeschalteter Mitspieler oder Gegner.
+Die neuen Varianten entstanden mit dem integrierten Imagegen-Werkzeug anhand der Figurenreferenzen, unter gestalterischer Leitung von Mario. Sie sind künstlerische KI-Illustrationen, keine dokumentarischen Aufnahmen. Die Bilder erzählen von Zusammenarbeit und Spielfreude; Gartenwache selbst ist ein Einzelspielerspiel. Aik ist kein live zugeschalteter Mitspieler oder Gegner.
 
 Originale Bildreferenzen gehören nicht automatisch zum veröffentlichten Quellcode. Die Build- und Asset-Dokumentation soll für jedes tatsächlich veröffentlichte Bild den verwendeten Dateinamen und den Erstellungsweg festhalten. Der reine Bildinhalt wird nicht durch die MIT-Lizenz des Programmcodes pauschal lizenziert; Namen, Porträts und Rechte Dritter sind gesondert zu beachten.
 

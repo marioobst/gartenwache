@@ -21,6 +21,21 @@
 - Freiwilliges Merken bleibt nach Neuladen aktiv; der Löschknopf entfernt den Eintrag und nach Neuladen ist die Option aus.
 - Mario-&-Aik-Seite, Bilddarstellung und die sauberen lokalen Seitenadressen geprüft.
 
-### Ausstehend vor Abschluss
+### Öffentliche Veröffentlichung und Prüfung
 
-Git-Push, öffentliche Workers-Veröffentlichung und abschließende Live-Prüfung werden hier erst nach beobachtetem Erfolg ergänzt. Ein echtes Android- oder iOS-Gerät wurde bisher nicht verwendet; die mobile Prüfung erfolgt über die Browser-Viewport-Einstellung. Das native Geräte-Teilen-Menü wird je nach Browser unterstützt; seine Erfolg-, Abbruch- und Fehlerpfade benötigen je nach Plattform zusätzliche manuelle Prüfung.
+- Öffentliches Repository: https://github.com/marioobst/gartenwache. Die Dateien wurden über die bereits autorisierte GitHub-Browseroberfläche übertragen, weil dem lokalen Git keine Anmeldung für Schreibzugriffe zur Verfügung stand.
+- Der zurückgelesene erste vollständige GitHub-Stand `0f3ff53` stimmte Datei für Datei mit der lokal geprüften Fassung überein. Nachfolgende Änderungen sind in der Commit-Historie dokumentiert.
+- GitHub Actions hat die Spieltests und das vollständige Veröffentlichungspaket erfolgreich geprüft.
+- Cloudflare Workers ist mit dem Repository verbunden. Produktionsbranch `main`, Projektwurzel `/`, Build `npm run build`, Deployment `npx wrangler deploy`.
+- Erste öffentliche Bereitstellung über Build `4da22d56-53b3-4adf-a4f7-73c12e650851`, Workers-Version `b8f5937a`. Spätere automatische Builds und ihre Versionen stehen im Cloudflare-Verlauf.
+- Bestätigte öffentliche Adresse: https://gartenwache.marioobst.workers.dev/.
+- Öffentlich geprüft: Spielstart, Bauen, erste Welle, Pflanzenverbesserung, mobile Haupttaste als Start/Pause/Fortsetzen, Unterseiten und deren Canonical-/OpenGraph-Angaben. Die Quellen-Seite teilt ihre eigene öffentliche Adresse.
+- Responsive Darstellung bei 320 und 390 CSS-Pixeln Breite ohne horizontalen Überlauf geprüft. Bei 390 × 844 waren sämtliche Bauplätze 44 × 44 CSS-Pixel groß. Desktop zusätzlich bei 1280 × 900 geprüft.
+- Echte Live-Screenshots: [Desktop](screenshot-desktop.jpg), [Handy](screenshot-mobile.jpg). Die Handy-Haupttaste bleibt sichtbar und bedienbar, während das Pflanzenteam unter dem Spielfeld durch Scrollen erreicht wird.
+- Weiterer Balance-Check: Alle drei Gärten wurden auf Gemütlich durchsimuliert. Auch Mondlicht auf Knifflig ist mit anderer früher Pflanzenplatzierung gewinnbar; eine ungünstige Frühaufstellung verlor schon in Welle 4. Die Wahl der Bauplätze hat damit eine messbare Auswirkung.
+
+### Grenzen der Prüfung
+
+Ein echtes Android- oder iOS-Gerät wurde nicht verwendet; die mobile Prüfung erfolgte über die Browser-Viewport-Einstellung. Das native Geräte-Teilen-Menü hängt von Browser und Betriebssystem ab; seine Erfolg-, Abbruch- und Fehlerpfade sind zusätzlich je Plattform manuell zu prüfen. Eine vollständig nichtvisuelle Bedienbarkeit wird nicht behauptet.
+
+Ein separater technischer HTTP-Abruf außerhalb des Browsers erhielt HTTP 403. Die Website wurde deshalb über den vorgesehenen integrierten Browser geprüft; Sicherheitsfunktionen des Hostings wurden für diesen Abruf nicht abgeschwächt. Die Sicherheitsheader und CSP-Hashes sind im Veröffentlichungspaket automatisiert geprüft. Es wird kein erfolgreicher externer Header-Abruf behauptet.

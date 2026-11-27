@@ -1,12 +1,12 @@
 # Datenflüsse und lokale Speicherung
 
-Stand: 27. November 2026. Diese Dokumentation beschreibt den vorgesehenen, mit der Datenschutzerklärung abzugleichenden Funktionsumfang. Nach Änderungen an Datenflüssen sind Dokumentation, Code und öffentliche Datenschutzhinweise gemeinsam zu aktualisieren.
+Stand: 27. November 2026. Diese Dokumentation beschreibt den implementierten, mit der Datenschutzerklärung abgeglichenen Funktionsumfang. Nach Änderungen an Datenflüssen sind Dokumentation, Code und öffentliche Datenschutzhinweise gemeinsam zu aktualisieren.
 
 ## Öffentliche Auslieferung
 
 - Hosting ausschließlich auf Cloudflare Workers, nicht Cloudflare Pages.
 - Statische HTML-, CSS-, JavaScript- und Bilddateien vom gleichen Ursprung.
-- Geplante Standardadresse: `https://gartenwache.marioobst.workers.dev/`; vor Veröffentlichung anhand des tatsächlichen Cloudflare-Ergebnisses bestätigen.
+- Bestätigte Standardadresse: `https://gartenwache.marioobst.workers.dev/`.
 - Technische Verbindungsdaten fallen beim Hosting an. Der Websitecode schreibt keine Zugriffshistorie und verspricht keine pauschale Null-Speicherfrist für den Plattformbetrieb.
 - Keine externen Schriftendienste, Medienplayer, Werbe- oder Analyse-Skripte.
 
