@@ -43,3 +43,7 @@ Ein separater technischer HTTP-Abruf außerhalb des Browsers erhielt HTTP 403. D
 ## Spieleübersicht und gemeinsamer Footer
 
 27. November 2026: Verlinkung von [obst.party](https://obst.party/) aus der Hauptnavigation, zusätzlich ein auf dem Handy sichtbarer Rückweg. Identischer verspielter Footer wie in der Spieleübersicht auf allen sechs HTML-Seiten, einschließlich Fehlerseite. `npm run check` nach der Änderung erfolgreich. Browserprüfung bei 390 Pixeln: kein horizontaler Überlauf und Bauplätze weiterhin 44 Pixel. Keine Änderung an Spielregeln oder Fortschrittsspeicherung. Quelle für die Übersicht: [marioobst/obst-party](https://github.com/marioobst/obst-party).
+
+## Spielnamen und fünftes Spiel – 28. November 2026
+
+Gemeinsamer Footer mit Obstgartenwache, Obst-Fusion, Obst-Rallye, Obstfangen! und OBST ’n PLOPP. Neue öffentliche Pfade werden vom obst-party-Worker bereitgestellt; bisherige Pfade leiten mit HTTP 308 weiter. Bestehende Spielregeln und Speicherkennungen bleiben unverändert. Tests und Veröffentlichungspaket wurden lokal mit npm run check geprüft. Neue Titelmotive sind separat samt Bildprompts dokumentiert.
