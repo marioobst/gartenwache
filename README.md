@@ -121,3 +121,7 @@ Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlü
 Auf Marios Wunsch beginnen alle Spiele mit „Obst“. Gartenwache heißt jetzt **Obstgartenwache**. Die öffentliche Adresse ist https://obst.party/obstgartenwache. Der frühere Pfad `/gartenwache` und seine Unterseiten werden durch den obst-party-Worker dauerhaft mit HTTP 308 weitergeleitet. Das Repository und der interne Worker heißen weiterhin `gartenwache`; bestehende lokale Speicherschlüssel bleiben unverändert, damit gemerkte Fortschritte auf obst.party erhalten bleiben.
 
 Navigation, Titel, OpenGraph und Teile-Links verwenden den neuen Namen und Pfad. Ein neues Titelmotiv liegt als separate Datei vor: [Prompt und Herkunft](docs/RENAME-ART.md). Sonnenblumen, Lavendel und Bienen schützen weiterhin den Obstgarten; die Spielmechanik bleibt gleich. Der gemeinsame Footer ergänzt OBST ’n PLOPP. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben deaktiviert.
+
+### Produktions-Build und Vorschauen
+
+Seit dem 28. November 2026: Build `npm test && npm run check`, Deployment `npx wrangler@4.169.0 deploy`, Branch `main`, Stammverzeichnis `/`. **Builds für Vorschau-Zweige sind ausgeschaltet**, zusätzlich zu `workers_dev: false` und `preview_urls: false`. Eine alte Vorschau-Build-Einstellung wurde während der Umbenennung gefunden und korrigiert; Ursache und Beobachtung stehen in [docs/RELEASE.md](docs/RELEASE.md). Öffentliche Vorschauen wurden nicht aktiviert.
