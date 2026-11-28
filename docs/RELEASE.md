@@ -43,3 +43,13 @@ Ein separater technischer HTTP-Abruf außerhalb des Browsers erhielt HTTP 403. D
 ## Spieleübersicht und gemeinsamer Footer
 
 27. November 2026: Verlinkung von [obst.party](https://obst.party/) aus der Hauptnavigation, zusätzlich ein auf dem Handy sichtbarer Rückweg. Identischer verspielter Footer wie in der Spieleübersicht auf allen sechs HTML-Seiten, einschließlich Fehlerseite. `npm run check` nach der Änderung erfolgreich. Browserprüfung bei 390 Pixeln: kein horizontaler Überlauf und Bauplätze weiterhin 44 Pixel. Keine Änderung an Spielregeln oder Fortschrittsspeicherung. Quelle für die Übersicht: [marioobst/obst-party](https://github.com/marioobst/obst-party).
+
+## Spielnamen und fünftes Spiel – 28. November 2026
+
+Gemeinsamer Footer mit Obstgartenwache, Obst-Fusion, Obst-Rallye, Obstfangen! und OBST ’n PLOPP. Neue öffentliche Pfade werden vom obst-party-Worker bereitgestellt; bisherige Pfade leiten mit HTTP 308 weiter. Bestehende Spielregeln und Speicherkennungen bleiben unverändert. Tests und Veröffentlichungspaket wurden lokal mit npm run check geprüft. Neue Titelmotive sind separat samt Bildprompts dokumentiert.
+
+### Korrektur der alten Vorschau-Build-Einstellung
+
+Beim Namens-Pull-Request waren die beiden GitHub-Actions-Prüfungen erfolgreich. Die bestehende Cloudflare-Verbindung führte zusätzlich noch Branch-Vorschau-Builds aus. Deren Befehl `npx wrangler preview` scheiterte mit „Your Wrangler configuration is missing a previews block“. Der Spiel-Build selbst war erfolgreich. Es wurde bewusst kein Vorschau-Block ergänzt: Die Vorgabe lautet, keine öffentlichen Worker- oder Versionsvorschauen bereitzustellen.
+
+Am 28. November 2026 wurden **Builds für Vorschau-Zweige** im bestehenden Cloudflare-Worker-Dashboard ausgeschaltet und nach Neuladen als ausgeschaltet geprüft. Produktionsbranch bleibt `main`, Build-Befehl ist jetzt `npm test && npm run check`, Deployment `npx wrangler@4.169.0 deploy`, Stammverzeichnis `/`. Das vorhandene Build-Token wurde weiterverwendet; keine Zugangsdaten oder neuen Berechtigungen wurden erzeugt. Historische fehlgeschlagene Vorschau-Läufe bleiben zur Nachvollziehbarkeit bestehen. Die Änderung wird mit diesem Dokumentations-Commit erneut geprüft, bevor der Pull Request zusammengeführt wird.
