@@ -10,12 +10,12 @@ for(const file of files.filter(x=>x.endsWith('.html'))){
   const html=await readFile(path.join(root,file),'utf8');
   assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,`${file}: exactly one h1`);
   for(const field of ['og:title','og:description','og:url','og:image','og:image:alt','og:image:width','og:image:height'])assert.ok(html.includes(`property="${field}" content="`),`${file}: ${field}`);
-  assert.ok(html.includes('https://obst.party/gartenwache'),`${file}: public canonical`);
+  assert.ok(html.includes('https://obst.party/obstgartenwache'),`${file}: public canonical`);
   const data=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];assert.ok(data,`${file}: JSON-LD`);JSON.parse(data);
   const hash=createHash('sha256').update(data).digest('base64');assert.ok(headers.includes(`sha256-${hash}`),`${file}: CSP hash`);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,`${file}: unique ids`);
   for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)){
-    assert.ok(url==='/gartenwache'||url.startsWith('/gartenwache/'),`${file}: scoped reference ${url}`);const clean=url.slice('/gartenwache'.length).split('?')[0];const target=!clean||clean==='/'?'index.html':clean.slice(1);
+    assert.ok(url==='/obstgartenwache'||url.startsWith('/obstgartenwache/'),`${file}: scoped reference ${url}`);const clean=url.slice('/obstgartenwache'.length).split('?')[0];const target=!clean||clean==='/'?'index.html':clean.slice(1);
     assert.ok(files.includes(target)||files.includes(target+'.html'),`${file}: local reference ${url}`);
   }
   for(const tag of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]+"/.test(tag[0]),`${file}: image alt`);
