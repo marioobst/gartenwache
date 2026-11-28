@@ -57,7 +57,7 @@ function drawVisitor(ctx,e,time){
   if(e.hp<e.maxHp){const width=large?58:38;ctx.fillStyle='#0c281bba';ctx.fillRect(-width/2,-(large?63:33),width,5);ctx.fillStyle=e.slow>0?'#c5a5ee':'#e2ebaa';ctx.fillRect(-width/2,-(large?63:33),width*Math.max(0,e.hp/e.maxHp),5);}
 }
 export class GardenRenderer{
-  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.cache=document.createElement('canvas');this.art=new Image();this.art.src='garden-art.webp';this.art.onload=()=>{this.key='';};this.width=0;this.height=0;this.particles=[];this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.cache=document.createElement('canvas');this.art=new Image();this.art.src=new URL('./garden-art.webp',import.meta.url).href;this.art.onload=()=>{this.key='';};this.width=0;this.height=0;this.particles=[];this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;}
   resize(){const r=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);this.width=Math.round(r.width);this.height=Math.round(r.height);this.dpr=d;this.canvas.width=Math.round(r.width*d);this.canvas.height=Math.round(r.height*d);this.key='';}
   sprite(ctx,x,y,draw){ctx.save();ctx.translate(x,y);ctx.scale(1,this.width/this.height);draw();ctx.restore();}
   terrain(game){

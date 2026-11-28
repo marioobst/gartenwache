@@ -62,7 +62,7 @@ export const pages = [
           <p>Der eigene Programmcode wird im <a href="https://github.com/marioobst/gartenwache" ${external}>GitHub-Repository</a> unter der dort enthaltenen MIT-Lizenz veröffentlicht. Diese Quellcodelizenz ist keine pauschale Erlaubnis zur Nutzung von Namen, Porträts oder fremden Werken. Rechte Dritter bleiben bei ihren jeweiligen Inhabern.</p>
           <p>Die Bilder von Mario und Aik sind künstlerische KI-Illustrationen auf Grundlage bereits veröffentlichter Figurenbilder. Sie zeigen erfundene Spielszenen. Bei Fragen zur Weiterverwendung der persönlichkeitsbezogenen Illustrationen kontaktiere bitte Mario.</p>
         </section>
-        <p class="eyebrow">Für Gartenwache erstellt · Stand: 27. November 2026</p>
+        <p class="eyebrow">Für Gartenwache erstellt · Stand: 28. November 2026</p>
       </div>`
   },
   {
@@ -91,7 +91,7 @@ export const pages = [
         <section class="page-section">
           <h2>Geltungsbereich</h2>
           <p>Diese Hinweise gelten für Gartenwache einschließlich der Spiel-, Informations- und Rechteseiten. Die öffentliche Website wird als statische Dateien über Cloudflare Workers ausgeliefert. Lokale Entwicklungsvorschauen gehören nicht zum öffentlichen Hosting.</p>
-        </section>
+        <p>Seit dem 28. November 2026 werden die Spiele unter eigenen Pfaden auf obst.party ausgeliefert. Sie verwenden damit denselben Browser-Ursprung, aber getrennte lokale Speicherschlüssel je Spiel. Die öffentlichen Worker-Adressen und Versionsvorschauen sind deaktiviert. Zuvor bei den alten Worker-Adressen gespeicherte Spielstände und Bestzeiten werden wegen des Ursprungswechsels nicht automatisch übernommen.</p></section>
         <section class="page-section" id="verantwortlicher">
           <h2>Verantwortlicher und Kontakt</h2>
           <p>Für die hier beschriebene Verarbeitung ist Mario V.W.B.R. Obst verantwortlich.</p>
@@ -152,7 +152,7 @@ export const pages = [
         <section class="page-section">
           <h2>Aktualisierungen</h2>
           <p>Diese Hinweise werden angepasst, wenn Funktionen, Hosting oder Datenflüsse geändert werden. Suchmaschinen können öffentliche Spiel- und Informationsseiten unabhängig davon entdecken, abrufen und archivieren. Lokaler Gartenfortschritt gehört nicht zu diesen öffentlichen Seiten.</p>
-          <p>Stand: 27. November 2026.</p>
+          <p>Stand: 28. November 2026.</p>
         </section>
       </div>`
   },
