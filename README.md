@@ -1,17 +1,17 @@
-# Gartenwache
+# Obstgartenwache
 
 **Ein kleiner Garten. Dein großer Plan.**
 
 Ein eigenständiges, botanisches Tower-Defense-Spiel von **Mario & Aik**. Sonnenblumen, Lavendel, Wasser und Bienen helfen Dir, drei kleine Gärten zu beschützen. Entwickelt für Maus, Tastatur und Touch – mit eigenem Stil, ohne Anmeldung und ohne Besuchertracking.
 
-- Spieladresse: [obst.party/gartenwache](https://obst.party/gartenwache/)
+- Spieladresse: [obst.party/gartenwache](https://obst.party/obstgartenwache/)
 - Repository: [marioobst/gartenwache](https://github.com/marioobst/gartenwache)
 - Hosting: **ausschließlich Cloudflare Workers**, mit statischen Assets.
 - Veröffentlichungsstand und beobachtete Prüfungen: [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Echte Spielansichten
 
-![Gartenwache im Desktop-Browser](docs/screenshot-desktop.jpg)
+![Obstgartenwache im Desktop-Browser](docs/screenshot-desktop.jpg)
 
 [Spielansicht bei 390 Pixeln Handybreite](docs/screenshot-mobile.jpg). Die Bilder zeigen die veröffentlichte Website im integrierten Browser. Die gemalten Mario-&-Aik-Motive sind davon getrennte künstlerische Illustrationen.
 
@@ -93,9 +93,9 @@ Der Fokus des Spiels liegt auf visuellen Echtzeitentscheidungen. Tastaturbedienu
 
 ## Herkunft, Bilder und Weiterbauen
 
-Die Recherche zum Projekt [rupertgermann/tower-defence](https://github.com/rupertgermann/tower-defence) gab Anregungen für Turmarten, Verbesserungen und Wellen. **Gartenwache besitzt eine eigene Umsetzung**; aus dieser Referenz wurden keine Code-, Grafik- oder Audiodateien übernommen. Einzelheiten: [docs/PROVENANCE.md](docs/PROVENANCE.md).
+Die Recherche zum Projekt [rupertgermann/tower-defence](https://github.com/rupertgermann/tower-defence) gab Anregungen für Turmarten, Verbesserungen und Wellen. **Obstgartenwache besitzt eine eigene Umsetzung**; aus dieser Referenz wurden keine Code-, Grafik- oder Audiodateien übernommen. Einzelheiten: [docs/PROVENANCE.md](docs/PROVENANCE.md).
 
-Mario bringt Idee, Richtung und Entscheidungen ein und übernimmt Verantwortung. Aik ist sein KI-Assistent und unterstützt Recherche, Text, Bilder, Gestaltung und Code. Die Bilder von Euch beim Spielen sind künstlerische KI-Illustrationen. Gartenwache ist ein **Einzelspielerspiel**; die gemeinsamen und gegeneinander gerichteten Spielszenen auf der Mario-&-Aik-Seite sind Bildmotive.
+Mario bringt Idee, Richtung und Entscheidungen ein und übernimmt Verantwortung. Aik ist sein KI-Assistent und unterstützt Recherche, Text, Bilder, Gestaltung und Code. Die Bilder von Euch beim Spielen sind künstlerische KI-Illustrationen. Obstgartenwache ist ein **Einzelspielerspiel**; die gemeinsamen und gegeneinander gerichteten Spielszenen auf der Mario-&-Aik-Seite sind Bildmotive.
 
 Programmcode: [MIT](LICENSE). Bilddateien, Namen und persönlichkeitsbezogene Motive: [gesonderte Hinweise](ASSET-LICENSE.md). Die Asset-Briefe und das verwendete integrierte Imagegen-Werkzeug sind in [docs/ART.md](docs/ART.md) dokumentiert.
 
@@ -103,15 +103,21 @@ Neue Karten, Pflanzenideen oder barriereärmere Bedienung sind willkommen. Bitte
 
 ## Gemeinsame Spieleübersicht und Footer
 
-Seit dem 27. November 2026 verbindet obst.party das Obstfangspiel und Gartenwache. Der neue gemeinsame Footer erscheint auf allen Spiel-, Informations- und Fehlerseiten; ein zusätzlicher Rückweg steht im Kopfbereich. Die rechtlichen Links bleiben bei den Informationen des jeweiligen Angebots.
+Seit dem 27. November 2026 verbindet obst.party das Obstfangspiel und Obstgartenwache. Der neue gemeinsame Footer erscheint auf allen Spiel-, Informations- und Fehlerseiten; ein zusätzlicher Rückweg steht im Kopfbereich. Die rechtlichen Links bleiben bei den Informationen des jeweiligen Angebots.
 
 `src/footer.mjs` und `src/footer.css` sind identisch im [obst-party-Repository](https://github.com/marioobst/obst-party) enthalten. Bei Änderungen beide Kopien übernehmen; die Builds benötigen keine Verbindung zum jeweils anderen Checkout. Der Footer ist statisches HTML und funktioniert ohne JavaScript.
 
 
 ## Öffentliche Adressen seit 28. November 2026
 
-Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/obstgartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
 
 Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
 
 Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
+
+## Neuer Spielname – 28. November 2026
+
+Auf Marios Wunsch beginnen alle Spiele mit „Obst“. Gartenwache heißt jetzt **Obstgartenwache**. Die öffentliche Adresse ist https://obst.party/obstgartenwache. Der frühere Pfad `/gartenwache` und seine Unterseiten werden durch den obst-party-Worker dauerhaft mit HTTP 308 weitergeleitet. Das Repository und der interne Worker heißen weiterhin `gartenwache`; bestehende lokale Speicherschlüssel bleiben unverändert, damit gemerkte Fortschritte auf obst.party erhalten bleiben.
+
+Navigation, Titel, OpenGraph und Teile-Links verwenden den neuen Namen und Pfad. Ein neues Titelmotiv liegt als separate Datei vor: [Prompt und Herkunft](docs/RENAME-ART.md). Sonnenblumen, Lavendel und Bienen schützen weiterhin den Obstgarten; die Spielmechanik bleibt gleich. Der gemeinsame Footer ergänzt OBST ’n PLOPP. Öffentliche workers.dev-Adressen und Versionsvorschauen bleiben deaktiviert.
