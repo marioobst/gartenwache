@@ -4,7 +4,7 @@
 
 Ein eigenständiges, botanisches Tower-Defense-Spiel von **Mario & Aik**. Sonnenblumen, Lavendel, Wasser und Bienen helfen Dir, drei kleine Gärten zu beschützen. Entwickelt für Maus, Tastatur und Touch – mit eigenem Stil, ohne Anmeldung und ohne Besuchertracking.
 
-- Spieladresse: [gartenwache.marioobst.workers.dev](https://gartenwache.marioobst.workers.dev/)
+- Spieladresse: [obst.party/gartenwache](https://obst.party/gartenwache/)
 - Repository: [marioobst/gartenwache](https://github.com/marioobst/gartenwache)
 - Hosting: **ausschließlich Cloudflare Workers**, mit statischen Assets.
 - Veröffentlichungsstand und beobachtete Prüfungen: [docs/RELEASE.md](docs/RELEASE.md).
@@ -48,7 +48,7 @@ npm run check
 npm run preview
 ```
 
-Die Vorschau öffnest Du unter `http://127.0.0.1:8791/`. Sie bildet saubere HTML-Seitenadressen und die Sicherheitsheader nach. Nach Codeänderungen erneut `npm run build` ausführen und die Seite neu laden. Die Veröffentlichung benötigt keinen Python-Server.
+Die Vorschau öffnest Du unter `http://127.0.0.1:8791/gartenwache/`. Sie bildet saubere HTML-Seitenadressen und die Sicherheitsheader nach. Nach Codeänderungen erneut `npm run build` ausführen und die Seite neu laden. Die Veröffentlichung benötigt keinen Python-Server.
 
 ## Aufbau
 
@@ -106,3 +106,12 @@ Neue Karten, Pflanzenideen oder barriereärmere Bedienung sind willkommen. Bitte
 Seit dem 27. November 2026 verbindet obst.party das Obstfangspiel und Gartenwache. Der neue gemeinsame Footer erscheint auf allen Spiel-, Informations- und Fehlerseiten; ein zusätzlicher Rückweg steht im Kopfbereich. Die rechtlichen Links bleiben bei den Informationen des jeweiligen Angebots.
 
 `src/footer.mjs` und `src/footer.css` sind identisch im [obst-party-Repository](https://github.com/marioobst/obst-party) enthalten. Bei Änderungen beide Kopien übernehmen; die Builds benötigen keine Verbindung zum jeweils anderen Checkout. Der Footer ist statisches HTML und funktioniert ohne JavaScript.
+
+
+## Öffentliche Adressen seit 28. November 2026
+
+Die Spiele sind unter https://obst.party/obstfangen, https://obst.party/gartenwache, https://obst.party/fruchtfusion und https://obst.party/obst-rallye erreichbar. Auch Impressum, Datenschutz, Quellen, Bilder und Teilen-Adressen des jeweiligen Spiels liegen unter seinem Pfad.
+
+Der Worker `obst-party` ist der öffentliche Einstieg und ruft die drei eigenständigen Spiele über interne Cloudflare Service Bindings auf. Die Spiele behalten ihre eigenen Repositories und automatischen Workers Builds; Aktualisierungen benötigen keinen neuen Build der Spielhalle. Alle vier Wrangler-Konfigurationen setzen `workers_dev: false` und `preview_urls: false`. Es werden keine öffentlichen Ersatzadressen oder externen Proxy-Fetches verwendet.
+
+Spielstände verwenden denselben Ursprung obst.party und getrennte lokale Schlüssel je Spiel. Zuvor unter einer alten Worker-Adresse gespeicherte Daten werden durch den Ursprungswechsel nicht automatisch übertragen. Die Merken-Funktionen bleiben freiwillig. Ein neues Spiel erhält künftig ebenfalls einen obst.party-Pfad und einen ausschließlich intern erreichbaren Worker.
