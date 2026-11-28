@@ -1,4 +1,4 @@
-// Editorial content adapted for Gartenwache from Mario's supplied references.
+// Editorial content adapted for Obstgartenwache from Mario's supplied references.
 // Layout, navigation, canonical URLs and structured metadata belong to the build.
 const external = 'target="_blank" rel="noopener noreferrer"';
 const contact = `
@@ -19,7 +19,7 @@ export const pages = [
   {
     slug: 'impressum',
     title: 'Impressum',
-    description: 'Wer für Gartenwache verantwortlich ist, wie Du Mario erreichst und wie das Spiel entstanden ist.',
+    description: 'Wer für Obstgartenwache verantwortlich ist, wie Du Mario erreichst und wie das Spiel entstanden ist.',
     ogImage: 'garden-art.webp',
     body: `
       <section class="page-hero">
@@ -36,14 +36,14 @@ export const pages = [
         </nav>
         <section class="page-section" id="anbieter">
           <h2>Anbieter und Kontakt</h2>
-          <p>Gartenwache wird von Mario V.W.B.R. Obst als privates kreatives Website- und Spieleprojekt betrieben.</p>
+          <p>Obstgartenwache wird von Mario V.W.B.R. Obst als privates kreatives Website- und Spieleprojekt betrieben.</p>
           ${contact}
           <p>Diese Kontaktdaten gelten für Fragen zum Spiel, Korrekturen, Hinweise zur Barrierefreiheit und rechtliche Anliegen.</p>
         </section>
         <section class="page-section" id="verantwortung">
           <h2>Verantwortung für die Inhalte</h2>
           <p>Mario V.W.B.R. Obst ist für diese Website und ihre Inhalte verantwortlich. Seine Kontakt- und Postdaten stehen oben.</p>
-          <p>Gartenwache ist ein fiktives Unterhaltungsspiel. Pflanzen, kleine Gartenbesucher und ihre Fähigkeiten folgen den Spielregeln; sie sind keine Anleitung zum Pflanzenschutz oder zur Bestimmung von Tierarten. Das Spiel verkauft nichts und nimmt keine Zahlungen entgegen.</p>
+          <p>Obstgartenwache ist ein fiktives Unterhaltungsspiel. Pflanzen, kleine Gartenbesucher und ihre Fähigkeiten folgen den Spielregeln; sie sind keine Anleitung zum Pflanzenschutz oder zur Bestimmung von Tierarten. Das Spiel verkauft nichts und nimmt keine Zahlungen entgegen.</p>
         </section>
         <section class="page-section" id="entstehung">
           <h2>Entstanden mit Mario &amp; Aik</h2>
@@ -58,17 +58,17 @@ export const pages = [
         </section>
         <section class="page-section" id="rechte">
           <h2>Quellen und Nutzungsrechte</h2>
-          <p>Gartenwache ist eine eigenständige Umsetzung des Tower-Defense-Spielprinzips. Die untersuchte GitHub-Vorlage, die Herkunft der Figurenreferenzen und der Einsatz von KI sind auf der Seite <a href="/quellen">Quellen &amp; Entstehung</a> dokumentiert.</p>
+          <p>Obstgartenwache ist eine eigenständige Umsetzung des Tower-Defense-Spielprinzips. Die untersuchte GitHub-Vorlage, die Herkunft der Figurenreferenzen und der Einsatz von KI sind auf der Seite <a href="/quellen">Quellen &amp; Entstehung</a> dokumentiert.</p>
           <p>Der eigene Programmcode wird im <a href="https://github.com/marioobst/gartenwache" ${external}>GitHub-Repository</a> unter der dort enthaltenen MIT-Lizenz veröffentlicht. Diese Quellcodelizenz ist keine pauschale Erlaubnis zur Nutzung von Namen, Porträts oder fremden Werken. Rechte Dritter bleiben bei ihren jeweiligen Inhabern.</p>
           <p>Die Bilder von Mario und Aik sind künstlerische KI-Illustrationen auf Grundlage bereits veröffentlichter Figurenbilder. Sie zeigen erfundene Spielszenen. Bei Fragen zur Weiterverwendung der persönlichkeitsbezogenen Illustrationen kontaktiere bitte Mario.</p>
         </section>
-        <p class="eyebrow">Für Gartenwache erstellt · Stand: 28. November 2026</p>
+        <p class="eyebrow">Für Obstgartenwache erstellt · Stand: 28. November 2026</p>
       </div>`
   },
   {
     slug: 'datenschutz',
     title: 'Datenschutz',
-    description: 'Wie Gartenwache lokal auf Deinem Gerät spielt, was die optionale Speicherung macht und welche Daten beim Hosting anfallen.',
+    description: 'Wie Obstgartenwache lokal auf Deinem Gerät spielt, was die optionale Speicherung macht und welche Daten beim Hosting anfallen.',
     ogImage: 'garden-art.webp',
     body: `
       <section class="page-hero">
@@ -78,7 +78,7 @@ export const pages = [
       </section>
       <div class="prose">
         <div class="callout">
-          <p><strong>Das Wesentliche:</strong> Gartenwache spielt lokal in Deinem Browser. Der Websitecode setzt keine Cookies, lädt keine Analyse- oder Werbetracker und führt keine Besucherdatenbank. Eine optionale Merken-Funktion speichert nur Deinen Gartenfortschritt auf diesem Gerät.</p>
+          <p><strong>Das Wesentliche:</strong> Obstgartenwache spielt lokal in Deinem Browser. Der Websitecode setzt keine Cookies, lädt keine Analyse- oder Werbetracker und führt keine Besucherdatenbank. Eine optionale Merken-Funktion speichert nur Deinen Gartenfortschritt auf diesem Gerät.</p>
         </div>
         <nav class="link-list" aria-label="Inhalt der Datenschutzhinweise">
           <a href="#verantwortlicher">Verantwortlicher</a>
@@ -90,7 +90,7 @@ export const pages = [
         </nav>
         <section class="page-section">
           <h2>Geltungsbereich</h2>
-          <p>Diese Hinweise gelten für Gartenwache einschließlich der Spiel-, Informations- und Rechteseiten. Die öffentliche Website wird als statische Dateien über Cloudflare Workers ausgeliefert. Lokale Entwicklungsvorschauen gehören nicht zum öffentlichen Hosting.</p>
+          <p>Diese Hinweise gelten für Obstgartenwache einschließlich der Spiel-, Informations- und Rechteseiten. Die öffentliche Website wird als statische Dateien über Cloudflare Workers ausgeliefert. Lokale Entwicklungsvorschauen gehören nicht zum öffentlichen Hosting.</p>
         <p>Seit dem 28. November 2026 werden die Spiele unter eigenen Pfaden auf obst.party ausgeliefert. Sie verwenden damit denselben Browser-Ursprung, aber getrennte lokale Speicherschlüssel je Spiel. Die öffentlichen Worker-Adressen und Versionsvorschauen sind deaktiviert. Zuvor bei den alten Worker-Adressen gespeicherte Spielstände und Bestzeiten werden wegen des Ursprungswechsels nicht automatisch übernommen.</p></section>
         <section class="page-section" id="verantwortlicher">
           <h2>Verantwortlicher und Kontakt</h2>
@@ -112,7 +112,7 @@ export const pages = [
           <h3>Fortschritt auf diesem Gerät merken</h3>
           <p>Diese Funktion ist zunächst ausgeschaltet. Erst wenn Du „Fortschritt auf diesem Gerät merken“ bewusst einschaltest, schreibt das Spiel einen Eintrag mit dem Schlüssel <code>gartenwache-progress-v1</code> in den lokalen Speicher Deines Browsers (<code>localStorage</code>).</p>
           <p>Der Eintrag enthält die Formatversion sowie die erreichten Gartenmedaillen und Bestwerte für die drei Gärten. Er enthält keinen Namen, keine E-Mail-Adresse, keine Geräte- oder Besucherkennung und keine Historie Deiner einzelnen Spielzüge. Er wird nicht an einen Server übertragen. Beim Laden liest der Spielcode diesen einen Schlüssel, um eine zuvor gewählte Speicherung und die vorhandenen Bestwerte zu erkennen.</p>
-          <p>Die Speicherung erfolgt auf Deine ausdrückliche Anforderung. Soweit dabei personenbezogene Daten betroffen sind, beruht die freiwillige Speicherung auf Deiner Einwilligung nach Artikel 6 Absatz 1 Buchstabe a DSGVO. Du kannst sie jederzeit für die Zukunft beenden: Beim Ausschalten der Merken-Funktion entfernt Gartenwache den Eintrag. Du kannst ihn auch über die Website-Datenverwaltung Deines Browsers löschen. Das hat keinen Einfluss auf die Spielbarkeit.</p>
+          <p>Die Speicherung erfolgt auf Deine ausdrückliche Anforderung. Soweit dabei personenbezogene Daten betroffen sind, beruht die freiwillige Speicherung auf Deiner Einwilligung nach Artikel 6 Absatz 1 Buchstabe a DSGVO. Du kannst sie jederzeit für die Zukunft beenden: Beim Ausschalten der Merken-Funktion entfernt Obstgartenwache den Eintrag. Du kannst ihn auch über die Website-Datenverwaltung Deines Browsers löschen. Das hat keinen Einfluss auf die Spielbarkeit.</p>
           <p>Die Website verwendet darüber hinaus keine Cookies, kein <code>sessionStorage</code>, keine IndexedDB und keinen Service Worker. Ton- und Bedienzustände bleiben in der laufenden Seite.</p>
         </section>
         <section class="page-section">
@@ -129,7 +129,7 @@ export const pages = [
         </section>
         <section class="page-section" id="ki">
           <h2>KI bei der Entstehung, GitHub für den Quellcode</h2>
-          <p>Mario verwendet KI-Unterstützung für Recherche, Texte, Bilder, Gestaltung und Code. Dieser Entstehungsprozess ist vom Besuch des fertigen Spiels getrennt. Gartenwache enthält keinen KI-Chat und keine KI-API. Das Betrachten einer Illustration oder das Starten einer Runde erzeugt keine Inhalte bei einem KI-Anbieter.</p>
+          <p>Mario verwendet KI-Unterstützung für Recherche, Texte, Bilder, Gestaltung und Code. Dieser Entstehungsprozess ist vom Besuch des fertigen Spiels getrennt. Obstgartenwache enthält keinen KI-Chat und keine KI-API. Das Betrachten einer Illustration oder das Starten einer Runde erzeugt keine Inhalte bei einem KI-Anbieter.</p>
           <p>Die <a href="/mario-und-aik">Seite Mario &amp; Aik</a> beschreibt die Zusammenarbeit. Das öffentliche GitHub-Repository dokumentiert Programmcode, Projektgeschichte, Quellen und die veröffentlichte Spieladresse. Es dokumentiert keine einzelnen Besucher oder Spielrunden.</p>
         </section>
         <section class="page-section">
@@ -143,7 +143,7 @@ export const pages = [
         <section class="page-section" id="rechte">
           <h2>Deine Datenschutzrechte</h2>
           <p>Bei Vorliegen der gesetzlichen Voraussetzungen kannst Du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst Du aus Gründen Deiner besonderen Situation Widerspruch einlegen. Eine erteilte Einwilligung kann für die Zukunft widerrufen werden; die frühere rechtmäßige Verarbeitung bleibt davon unberührt.</p>
-          <p>Wende Dich dafür an Mario über die oben genannten Kontaktdaten. Du kannst Dich auch bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Deinem gewöhnlichen Aufenthaltsort, Arbeitsplatz oder am Ort des vermuteten Verstoßes. Gartenwache trifft keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung.</p>
+          <p>Wende Dich dafür an Mario über die oben genannten Kontaktdaten. Du kannst Dich auch bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Deinem gewöhnlichen Aufenthaltsort, Arbeitsplatz oder am Ort des vermuteten Verstoßes. Obstgartenwache trifft keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung.</p>
           <h3>Datenschutzaufsicht in Thüringen</h3>
           <p>Ein Ansprechpartner ist der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit (TLfDI).</p>
           <p>Postanschrift: Postfach 900455, 99107 Erfurt<br>Besucheranschrift: Häßlerstraße 8, 99096 Erfurt<br>Telefon: <a href="tel:+49361573112900">+49 361 57-3112900</a><br>E-Mail: <a href="mailto:poststelle@datenschutz.thueringen.de">poststelle@datenschutz.thueringen.de</a></p>
@@ -159,7 +159,7 @@ export const pages = [
   {
     slug: 'mario-und-aik',
     title: 'Mario & Aik',
-    description: 'Ein Mensch, ein KI-Assistent und ein Garten voller Ideen. Lerne die Menschen-KI-Zusammenarbeit hinter Gartenwache kennen.',
+    description: 'Ein Mensch, ein KI-Assistent und ein Garten voller Ideen. Lerne die Menschen-KI-Zusammenarbeit hinter Obstgartenwache kennen.',
     ogImage: 'together-garden.webp',
     body: `
       <section class="page-hero">
@@ -178,7 +178,7 @@ export const pages = [
             <p class="eyebrow">Mario V.W.B.R. Obst · Der Mensch</p>
             <h2>„Da geht doch noch etwas.“</h2>
             <p>Ich bin Mario. Mich interessiert, was aus einer Idee wird, wenn man ihr eine Chance gibt. Eine Frage stellen, etwas ausprobieren und genau hinsehen: So wachsen meine Projekte.</p>
-            <p>Bei Gartenwache bringe ich die Ideen ein, entscheide über Richtung und Gestaltung und frage nach, wenn sich etwas noch nicht richtig anfühlt. Ein Spiel soll Freude machen – auf dem großen Bildschirm genauso wie mit dem Daumen am Handy.</p>
+            <p>Bei Obstgartenwache bringe ich die Ideen ein, entscheide über Richtung und Gestaltung und frage nach, wenn sich etwas noch nicht richtig anfühlt. Ein Spiel soll Freude machen – auf dem großen Bildschirm genauso wie mit dem Daumen am Handy.</p>
             <p>Ich übernehme die Verantwortung für das Ergebnis. KI hilft mir beim Machen; das eigene Urteil, Ausprobieren und Weiterlernen gehören für mich dazu.</p>
             <p><a href="https://marioobst.com/" ${external}>Mehr über Mario</a></p>
           </div>
@@ -195,7 +195,7 @@ export const pages = [
         </section>
       </div>
       <div class="prose">
-        <p class="callout">Die Figuren und Spielszenen sind künstlerisch erfunden. Gartenwache selbst ist ein Einzelspielerspiel. Aik ist hier die Figur unseres KI-Assistenten, kein live zugeschalteter Mitspieler oder Gegner.</p>
+        <p class="callout">Die Figuren und Spielszenen sind künstlerisch erfunden. Obstgartenwache selbst ist ein Einzelspielerspiel. Aik ist hier die Figur unseres KI-Assistenten, kein live zugeschalteter Mitspieler oder Gegner.</p>
         <section class="page-section">
           <p class="eyebrow">Mal gemeinsam. Mal mit freundlichem Ehrgeiz.</p>
           <h2>Der schönste Spielzug ist eine neue Idee.</h2>
@@ -208,7 +208,7 @@ export const pages = [
       </figure>
       <div class="prose">
         <section class="page-section">
-          <p class="eyebrow">So wächst Gartenwache</p>
+          <p class="eyebrow">So wächst Obstgartenwache</p>
           <h2>Fragen. Machen. Besser machen.</h2>
           <p>Am Anfang steht eine Frage. Dann folgen Entwürfe, Spielregeln, Bilder und Code. Wir testen, ob sich die Pflanzen sinnvoll ergänzen, ob die Wege verständlich sind und ob die Bedienung auch auf einem kleinen Bildschirm Freude macht.</p>
           <p>Der <a href="https://github.com/marioobst/gartenwache" ${external}>offene Projektstand auf GitHub</a> macht diese Arbeit nachvollziehbar. Dort stehen Quellcode, Quellen und Hinweise zum Weiterbauen. Die Seite <a href="/quellen">Quellen &amp; Entstehung</a> zeigt, welche Anregungen und Bildreferenzen eingeflossen sind.</p>
@@ -216,35 +216,35 @@ export const pages = [
         <section class="page-section">
           <p class="eyebrow">Unser digitales Zuhause</p>
           <h2>Ein Haus voller Ideen.</h2>
-          <p>Bei <a href="https://obst.casa/" ${external}>OBST.CASA</a> öffnen sich Türen zu Projekten, Experimenten und Dingen, die mit einer neugierigen Frage begonnen haben. Gartenwache ist einer dieser neuen Räume – mit etwas mehr Grün und gelegentlich einer ziemlich entschlossenen Schnecke.</p>
+          <p>Bei <a href="https://obst.casa/" ${external}>OBST.CASA</a> öffnen sich Türen zu Projekten, Experimenten und Dingen, die mit einer neugierigen Frage begonnen haben. Obstgartenwache ist einer dieser neuen Räume – mit etwas mehr Grün und gelegentlich einer ziemlich entschlossenen Schnecke.</p>
           <p>Im <a href="https://mario-aik.space/" ${external}>Mario &amp; Aik Lab</a> geht das Ausprobieren weiter.</p>
         </section>
-        <p>Die neuen Gartenbilder wurden mit KI aus den auf <a href="https://mishmash.work/mario-and-aik" ${external}>mishmash.work</a> veröffentlichten Illustrationen von Mario und Aik entwickelt. Diese Figurenreferenzen gehen auf Marios Journal und ihre Verwendung auf evolution.surf zurück. Die Bildsprache wurde für Gartenwache neu gestaltet.</p>
+        <p>Die neuen Gartenbilder wurden mit KI aus den auf <a href="https://mishmash.work/mario-and-aik" ${external}>mishmash.work</a> veröffentlichten Illustrationen von Mario und Aik entwickelt. Diese Figurenreferenzen gehen auf Marios Journal und ihre Verwendung auf evolution.surf zurück. Die Bildsprache wurde für Obstgartenwache neu gestaltet.</p>
         <p><a href="/impressum">Verantwortung &amp; Kontakt</a> · <a href="/datenschutz">Datenschutz</a></p>
       </div>`
   },
   {
     slug: 'quellen',
     title: 'Quellen & Entstehung',
-    description: 'Quellcode, GitHub-Anregungen, Bildherkunft und die Arbeit von Mario & Aik an Gartenwache.',
+    description: 'Quellcode, GitHub-Anregungen, Bildherkunft und die Arbeit von Mario & Aik an Obstgartenwache.',
     ogImage: 'garden-art.webp',
     body: `
       <section class="page-hero">
         <p class="eyebrow">Offen entwickelt · Fair benannt</p>
         <h1>Was hier wächst,<br>hat eine Geschichte.</h1>
-        <p>Ideen verbinden sich mit neuen Entwürfen. Hier stehen die Quellen und die eigene Arbeit hinter Gartenwache.</p>
+        <p>Ideen verbinden sich mit neuen Entwürfen. Hier stehen die Quellen und die eigene Arbeit hinter Obstgartenwache.</p>
       </section>
       <div class="prose">
         <section class="page-section">
           <h2>Das eigene Projekt</h2>
-          <p>Gartenwache ist ein botanisches Tower-Defense-Spiel von Mario &amp; Aik. Simulation, Gartenwege, Pflanzenfähigkeiten, Wellen, Benutzeroberfläche und Canvas-Zeichnung werden eigens für dieses Projekt entwickelt.</p>
+          <p>Obstgartenwache ist ein botanisches Tower-Defense-Spiel von Mario &amp; Aik. Simulation, Gartenwege, Pflanzenfähigkeiten, Wellen, Benutzeroberfläche und Canvas-Zeichnung werden eigens für dieses Projekt entwickelt.</p>
           <p>Mario gibt Idee, Richtung und gestalterische Entscheidungen vor und trägt die Verantwortung. Aik unterstützt bei Recherche, Texten, Illustrationen, Gestaltung und Code. <a href="/mario-und-aik">Mehr über die Zusammenarbeit</a>.</p>
           <p><a href="https://github.com/marioobst/gartenwache" ${external}>Quellcode und Dokumentation auf GitHub</a></p>
         </section>
         <section class="page-section">
           <h2>Anregung aus der Spieleentwicklung</h2>
           <p>Bei der Recherche wurde <a href="https://github.com/rupertgermann/tower-defence" ${external}>rupertgermann/tower-defence</a> untersucht: ein Phaser-basiertes Tower-Defense-Projekt mit verschiedenen Türmen, Verbesserungen, Karten und Gegnerwellen.</p>
-          <p>Diese Referenz half bei der Auswahl der Spielrichtung und der Einordnung möglicher Funktionen. Gartenwache übernimmt daraus keinen Programmcode, keine Grafiken und keine Audiodateien. Es ist eine eigenständige Umsetzung mit einer eigenen lokalen Spielsimulation.</p>
+          <p>Diese Referenz half bei der Auswahl der Spielrichtung und der Einordnung möglicher Funktionen. Obstgartenwache übernimmt daraus keinen Programmcode, keine Grafiken und keine Audiodateien. Es ist eine eigenständige Umsetzung mit einer eigenen lokalen Spielsimulation.</p>
           <p>Die README der Referenz nennt MIT als Lizenz und beschreibt ihre eigene KI-unterstützte Entstehung. Diese Angabe bezieht sich auf das Referenzprojekt; sie wird hier nicht als pauschale Rechtefreigabe für sämtliche dort enthaltenen Materialien behandelt.</p>
         </section>
         <section class="page-section">
@@ -257,7 +257,7 @@ export const pages = [
         <section class="page-section">
           <h2>Texte und Transparenz</h2>
           <p>Die Seiten <a href="/impressum">Impressum</a>, <a href="/datenschutz">Datenschutz</a> und <a href="/mario-und-aik">Mario &amp; Aik</a> orientieren sich an den von Mario vorgegebenen Seiten <a href="https://mishmash.work/legal-notice" ${external}>Legal notice</a>, <a href="https://mishmash.work/privacy" ${external}>Privacy</a> und <a href="https://mishmash.work/mario-and-aik" ${external}>Mario &amp; Aik</a> auf mishmash.work.</p>
-          <p>Die Inhalte wurden auf Gartenwache, Cloudflare Workers, die lokale Spielberechnung und die optionale Fortschrittsspeicherung angepasst. Die Hostingangaben der Mishmash-Vorlage gelten nicht automatisch für dieses Spiel.</p>
+          <p>Die Inhalte wurden auf Obstgartenwache, Cloudflare Workers, die lokale Spielberechnung und die optionale Fortschrittsspeicherung angepasst. Die Hostingangaben der Mishmash-Vorlage gelten nicht automatisch für dieses Spiel.</p>
         </section>
         <section class="page-section">
           <h2>Weiterbauen und Rückmeldungen</h2>

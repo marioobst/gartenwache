@@ -14,3 +14,6 @@ dialog{background:#122f27;color:var(--text);border:1px solid #73887670;border-ra
 
 /* Shared playful game-hall navigation. */
 .portal-path{max-width:1270px;margin:0 auto;padding:10px 36px 0;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}.portal-path a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;color:var(--lime)}.portal-path a:hover{text-decoration:underline}.game-page .party-footer{margin-top:28px}.game-page .board-frame{max-height:calc(100svh - 325px)}@media(max-width:760px){.portal-path{padding:5px 18px 0;font-size:11px;gap:10px}.game-page .board-frame{max-height:none}.game-page .party-footer{margin-bottom:100px}}
+
+/* Longer public name stays inside narrow phone headers. */
+@media(max-width:420px){.site-header{padding:14px 12px;gap:8px}.brand{font-size:clamp(18px,5.7vw,22px);gap:7px}.brand-mark{width:26px;height:26px;flex:0 0 26px;font-size:25px}.header-tools{gap:4px}}
