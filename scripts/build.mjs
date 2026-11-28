@@ -6,7 +6,9 @@ import {pages} from '../src/pages.js';
 import {footer} from '../src/footer.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dest=path.join(root,'dist');await mkdir(dest,{recursive:true});
-export const origin=process.env.SITE_ORIGIN||'https://gartenwache.marioobst.workers.dev';
+export const origin=process.env.SITE_ORIGIN||'https://obst.party/gartenwache';
+const basePath=new URL(origin).pathname.replace(/\/$/,'');
+const scopeHtml=html=>html.replace(/(\b(?:href|src)=")\/(?!\/)([^"]*)"/g,(_,start,tail)=>start+basePath+(tail?'/'+tail:'')+'"');
 const repository='https://github.com/marioobst/gartenwache';
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const imageInfo=JSON.parse(await readFile(path.join(root,'assets/image-info.json'),'utf8'));
@@ -18,7 +20,7 @@ const sharedDialogs=`
 const shareIcon='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
 const hashes=[];
 async function page({slug,title,description,body,ogImage='og-game.jpg',game=false}){
-  const url=origin+(slug?'/'+slug:'/');const image=origin+'/'+ogImage;const info=imageInfo[ogImage];if(!info)throw Error('Image metadata missing: '+ogImage);
+  const url=origin+(slug?'/'+slug:'');const image=origin+'/'+ogImage;const info=imageInfo[ogImage];if(!info)throw Error('Image metadata missing: '+ogImage);
   const fullTitle=title==='Gartenwache'? 'Gartenwache – Ein kleiner Garten. Dein großer Plan.':title+' – Gartenwache';
   const structured=JSON.stringify({'@context':'https://schema.org','@type':game?'VideoGame':'WebPage',name:fullTitle,description,url,image,inLanguage:'de',isAccessibleForFree:true,author:{'@type':'Person',name:'Mario V.W.B.R. Obst',url:'https://marioobst.com/'},...(game?{genre:'Tower Defense',gamePlatform:'Web browser',playMode:'https://schema.org/SinglePlayer'}:{})});
   hashes.push("'sha256-"+createHash('sha256').update(structured).digest('base64')+"'");
@@ -27,7 +29,7 @@ async function page({slug,title,description,body,ogImage='og-game.jpg',game=fals
 <body${game?' class="game-page"':''}><a href="#main" class="skip-link">Zum Inhalt</a><header class="site-header"><a class="brand" href="/" aria-label="Gartenwache – zum Spiel"><span class="brand-mark" aria-hidden="true">✺</span>Gartenwache</a><nav class="header-links" aria-label="Hauptnavigation"><a href="https://obst.party/">Alle Spiele</a><a href="/mario-und-aik">Mario &amp; Aik</a><a href="/quellen">Entstehung</a><div class="header-tools">${game?'<button class="header-tool" type="button" id="sound-toggle" aria-label="Ton einschalten" aria-pressed="false"><span class="sound-symbol" aria-hidden="true">♪</span><span class="tool-label">Ton</span></button>':''}<button class="header-tool" type="button" id="share-open" aria-label="Diese Seite teilen">${shareIcon}<span class="tool-label">Teilen</span></button><button class="header-tool" type="button" id="settings-open" aria-label="Einstellungen öffnen"><span aria-hidden="true">⚙</span></button></div></nav></header><nav class="portal-path" aria-label="Spieleübersicht"><a href="https://obst.party/">obst.party · Alle Spiele</a><span aria-hidden="true">/</span><span>Gartenwache</span></nav>
 ${game?body:'<main id="main" class="content-shell">'+body+'</main>'}
 ${footer()}${sharedDialogs}<noscript><p class="content-shell">Das Spiel, Einstellungen und Teilen benötigen JavaScript. Impressum, Datenschutz und die Informationen zu Mario &amp; Aik sind auch ohne JavaScript lesbar.</p></noscript></body></html>`;
-  await writeFile(path.join(dest,slug?slug+'.html':'index.html'),html);
+  await writeFile(path.join(dest,slug?slug+'.html':'index.html'),scopeHtml(html));
 }
 await page({slug:'',title:'Gartenwache',description:'Beschütze Deinen Garten mit Sonnenblumen, Lavendel, Wasser und Bienen. Drei Gärten, 30 Wellen und Dein eigener Plan. Kostenlos im Browser – auch auf dem Handy.',game:true,body:await readFile(path.join(root,'src/game.html'),'utf8')});
 for(const p of pages)await page(p);
@@ -43,7 +45,7 @@ await writeFile(path.join(dest,'_headers'),`/*
   Cache-Control: no-cache
 `);
 await writeFile(path.join(dest,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-await writeFile(path.join(dest,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...pages.map(p=>p.slug)].map(slug=>`<url><loc>${origin}/${slug}</loc><lastmod>2026-11-27</lastmod></url>`).join('')}</urlset>`);
+await writeFile(path.join(dest,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...pages.map(p=>p.slug)].map(slug=>`<url><loc>${origin}${slug?'/'+slug:''}</loc><lastmod>2026-11-27</lastmod></url>`).join('')}</urlset>`);
 await writeFile(path.join(dest,'_redirects'),'/legal-notice /impressum 301\n/privacy /datenschutz 301\n/mario-and-aik /mario-und-aik 301\n');
 const total=(await Promise.all((await readdir(dest)).map(async file=>(await stat(path.join(dest,file))).size))).reduce((a,b)=>a+b,0);
 console.log(`Built Gartenwache: ${pages.length+2} pages, ${(total/1024/1024).toFixed(2)} MiB, canonical origin ${origin}`);

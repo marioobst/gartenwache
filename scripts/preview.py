@@ -16,6 +16,8 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def translate_path(self, path):
+        if path == '/gartenwache' or path.startswith('/gartenwache/') or path.startswith('/gartenwache?'):
+            path = path[len('/gartenwache'):] or '/'
         translated = super().translate_path(path)
         if not Path(urlsplit(path).path).suffix and Path(translated + '.html').is_file():
             return translated + '.html'
