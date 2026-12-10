@@ -125,3 +125,9 @@ Navigation, Titel, OpenGraph und Teile-Links verwenden den neuen Namen und Pfad.
 ### Produktions-Build und Vorschauen
 
 Seit dem 28. November 2026: Build `npm test && npm run check`, Deployment `npx wrangler@4.169.0 deploy`, Branch `main`, Stammverzeichnis `/`. **Builds für Vorschau-Zweige sind ausgeschaltet**, zusätzlich zu `workers_dev: false` und `preview_urls: false`. Eine alte Vorschau-Build-Einstellung wurde während der Umbenennung gefunden und korrigiert; Ursache und Beobachtung stehen in [docs/RELEASE.md](docs/RELEASE.md). Öffentliche Vorschauen wurden nicht aktiviert.
+
+## Kontakt und Datenschutz – 10. Dezember 2026
+
+Impressum und Datenschutz verwenden Marios neue Autorenglück-Zustellanschrift und `party@marioobst.com`; die persönliche Telefonnummer ist entfernt. Das Impressum enthält ein kleines Formular mit freiwilligem Namen sowie E-Mail und Nachricht als Pflichtfeldern. `contact-form.mjs`, `contact.js` und `contact.css` liegen eigenständig in diesem Repository (bei Obstgartenwache unter `src/`). Der Build übernimmt sie und erlaubt über die CSP ausschließlich Formularübermittlungen zum eigenen Ursprung.
+
+Der öffentliche obst-party-Worker verarbeitet den POST unter dem Spielpfad über seine gemeinsame Kontaktfunktion; der private Spiele-Worker benötigt kein eigenes E-Mail-Binding. Lokale Spielzustände, freiwillige Speicherschlüssel und Toneinstellungen bleiben unverändert. Mario hat die gemeinsame Veröffentlichung mit dem Portal und dessen eingeschränktem E-Mail-/Rate-Limit-Binding am 10. Dezember 2026 freigegeben.
