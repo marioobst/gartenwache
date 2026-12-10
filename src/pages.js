@@ -1,18 +1,8 @@
+import {contactForm} from './contact-form.mjs';
 // Editorial content adapted for Obstgartenwache from Mario's supplied references.
 // Layout, navigation, canonical URLs and structured metadata belong to the build.
 const external = 'target="_blank" rel="noopener noreferrer"';
-const contact = `
-  <address>
-    Mario V.W.B.R. Obst<br>
-    c/o JL Consulting Group GmbH<br>
-    Zürcherstrasse 84 #1623<br>
-    8852 Altendorf<br>
-    Schweiz
-  </address>
-  <p>Ständiger Wohnsitz: Erfurt, Landeshauptstadt des Freistaats Thüringen, Deutschland.</p>
-  <p>Die gemietete Schweizer Adresse dient dem öffentlichen Postempfang. Sie ist weder Marios Wohnanschrift noch eine geschäftliche Niederlassung in der Schweiz.</p>
-  <p>E-Mail: <a href="mailto:trash@mishmash.work">trash@mishmash.work</a><br>
-  Telefon: <a href="tel:+491757116303">+49 175 7116303</a></p>`;
+const contact = "<address>Mario V.W.B.R. Obst<br>c/o Autorenglück #11126<br>Albert-Einstein-Str. 47<br>02977 Hoyerswerda<br>Deutschland</address><p>Ständiger Aufenthalt: <a href=\"https://erfurt.life\" target=\"_blank\" rel=\"noopener noreferrer\">Landeshauptstadt Erfurt</a> im Freistaat Thüringen, Deutschland.</p><p>Die vorstehende Anschrift wird über den Adressservice <a href=\"https://xn--autorenglck-1hb.de/\" target=\"_blank\" rel=\"noopener noreferrer\">Autorenglück</a> als öffentliche Zustellanschrift für dieses Onlineangebot genutzt.</p><p>E-Mail: <a href=\"mailto:party@marioobst.com\">party@marioobst.com</a></p>";
 const illustrationNote = 'Künstlerische KI-Illustration von Aik, nach einer Idee und unter der gestalterischen Leitung von Mario. Keine dokumentarische Aufnahme.';
 
 export const pages = [
@@ -38,8 +28,10 @@ export const pages = [
           <h2>Anbieter und Kontakt</h2>
           <p>Obstgartenwache wird von Mario V.W.B.R. Obst als privates kreatives Website- und Spieleprojekt betrieben.</p>
           ${contact}
+          <p>Verantwortlich für den Inhalt nach § 18 Absatz 2 MStV: Mario V.W.B.R. Obst, Anschrift wie oben. Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
           <p>Diese Kontaktdaten gelten für Fragen zum Spiel, Korrekturen, Hinweise zur Barrierefreiheit und rechtliche Anliegen.</p>
         </section>
+        ${contactForm}
         <section class="page-section" id="verantwortung">
           <h2>Verantwortung für die Inhalte</h2>
           <p>Mario V.W.B.R. Obst ist für diese Website und ihre Inhalte verantwortlich. Seine Kontakt- und Postdaten stehen oben.</p>
@@ -56,13 +48,14 @@ export const pages = [
           <p>Verlinkte Websites haben eigene Betreiber und eigene Bedingungen. Ihre Inhalte können sich nach der Verlinkung ändern. Konkrete Hinweise auf möglicherweise rechtswidrige Inhalte werden geprüft und der betroffene Link gegebenenfalls angepasst.</p>
           <p>Externe Weblinks öffnen in einem neuen Tab. Die Website bindet keine fremden Videoplayer, Karten oder Social-Media-Feeds ein.</p>
         </section>
+
         <section class="page-section" id="rechte">
           <h2>Quellen und Nutzungsrechte</h2>
           <p>Obstgartenwache ist eine eigenständige Umsetzung des Tower-Defense-Spielprinzips. Die untersuchte GitHub-Vorlage, die Herkunft der Figurenreferenzen und der Einsatz von KI sind auf der Seite <a href="/quellen">Quellen &amp; Entstehung</a> dokumentiert.</p>
           <p>Der eigene Programmcode wird im <a href="https://github.com/marioobst/gartenwache" ${external}>GitHub-Repository</a> unter der dort enthaltenen MIT-Lizenz veröffentlicht. Diese Quellcodelizenz ist keine pauschale Erlaubnis zur Nutzung von Namen, Porträts oder fremden Werken. Rechte Dritter bleiben bei ihren jeweiligen Inhabern.</p>
           <p>Die Bilder von Mario und Aik sind künstlerische KI-Illustrationen auf Grundlage bereits veröffentlichter Figurenbilder. Sie zeigen erfundene Spielszenen. Bei Fragen zur Weiterverwendung der persönlichkeitsbezogenen Illustrationen kontaktiere bitte Mario.</p>
         </section>
-        <p class="eyebrow">Für Obstgartenwache erstellt · Stand: 28. November 2026</p>
+        <p class="eyebrow">Für Obstgartenwache erstellt · Stand: 10. Dezember 2026</p>
       </div>`
   },
   {
@@ -97,14 +90,7 @@ export const pages = [
           <p>Für die hier beschriebene Verarbeitung ist Mario V.W.B.R. Obst verantwortlich.</p>
           ${contact}
         </section>
-        <section class="page-section" id="hosting">
-          <h2>Auslieferung über Cloudflare Workers</h2>
-          <p>Die Website nutzt Cloudflare Workers von Cloudflare, Inc. zur Auslieferung der HTML-, JavaScript-, CSS- und Bilddateien. Für einen Abruf erhält der Hosting-Anbieter technische Verbindungsinformationen, beispielsweise IP-Adresse, angeforderte Adresse, Zeitpunkt, HTTP-Methode, Status und die vom Browser übermittelten Anfrage-Header.</p>
-          <p>Das dient der Bereitstellung der Website, ihrer Verfügbarkeit und der Abwehr von Missbrauch. Rechtsgrundlage des notwendigen technischen Betriebs ist Artikel 6 Absatz 1 Buchstabe f DSGVO, gestützt auf das Interesse an einer funktionsfähigen und sicheren Website.</p>
-          <p>Der Anwendungscode schreibt keine Zugriffsprotokolle und enthält keine Analyse-Beacons oder Besucherdatenbank. Das bedeutet nicht, dass beim Hosting keinerlei technische Daten verarbeitet werden. Cloudflare kann Daten im Rahmen des Plattformbetriebs und seiner Sicherheitsfunktionen verarbeiten. Es wird keine pauschale Zusage einer Speicherung von null Tagen gemacht.</p>
-          <p>Cloudflare arbeitet international; eine Verarbeitung kann auch außerhalb der EU beziehungsweise des EWR erfolgen. Informationen zu den jeweils geltenden Auftragsverarbeitungsvereinbarungen, Unterauftragnehmern, Übermittlungsgrundlagen und Aufbewahrungsfristen können bei Mario angefragt werden. Ergänzend gelten die <a href="https://www.cloudflare.com/privacypolicy/" ${external}>Datenschutzinformationen von Cloudflare</a>.</p>
-          <p>Dein Browser kann öffentliche Dateien zwischenspeichern und übliche Aktualisierungsanfragen senden. Der Websitecode versieht diese Dateien nicht mit persönlichen Besucherkennungen.</p>
-        </section>
+        <section id="hosting"><h2>Hosting über Cloudflare Workers</h2><p>Die technische Bereitstellung dieser Website erfolgt über Cloudflare Workers mit statischen Dateien sowie über Proxy-, Sicherheits- und Content-Delivery-Funktionen von Cloudflare. Anbieter ist Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA.</p><p>Cloudflare verarbeitet technische Zugriffsdaten, um die sichere und stabile Bereitstellung der Website zu gewährleisten. Dazu können IP-Adresse, angeforderte Adresse und Hostname, Zeitpunkt, HTTP-Methode und Status, Browsertyp und -version, Betriebssystem, Referrer-URL sowie technische Verbindungsdaten gehören. Zur Abwehr automatisierter oder missbräuchlicher Zugriffe kann Cloudflare außerdem JavaScript-Sicherheitsprüfungen im Browser ausführen. Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe f DSGVO, gestützt auf das Interesse an einem sicheren und funktionsfähigen Onlineangebot.</p><p>Für Security Analytics und Security Events nennt Cloudflare im Free-Tarif einen abrufbaren Datenzeitraum von bis zu 31 Tagen. Zusätzliche Aufrufprotokolle und Ablaufverfolgungen über Workers Logs oder Workers Traces sind in der Konfiguration dieser Website deaktiviert. Der Anwendungscode führt keine Besucherdatenbank und protokolliert keine Kontaktinhalte.</p><p>Für personenbezogene Daten, die Cloudflare im Auftrag verarbeitet, sieht das Data Processing Addendum eine Speicherung bis zum Ende des Vertragsverhältnisses oder bis zum Wegfall der Erforderlichkeit für die Erfüllung der vertraglichen Pflichten vor, je nachdem, was früher eintritt. Gesetzliche Aufbewahrungspflichten bleiben unberührt. Für technische Daten, die Cloudflare in eigener Verantwortung insbesondere zur Sicherung seines Netzwerks verarbeitet, bestimmt Cloudflare die Speicherdauer nach dem jeweiligen Verarbeitungszweck, dem Umfang und der Sensibilität der Daten sowie gesetzlichen Pflichten.</p><p>Cloudflare kann Daten auch in den USA verarbeiten. Für Übermittlungen aus dem Europäischen Wirtschaftsraum und der Schweiz in die USA nennt Cloudflare seine Zertifizierungen nach dem EU-US beziehungsweise Swiss-US Data Privacy Framework und, falls diese nicht anwendbar sind, Standardvertragsklauseln einschließlich ergänzender Maßnahmen. Weitere Informationen enthalten die <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> und das <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Data Processing Addendum von Cloudflare</a>.</p><p>Der Websitecode setzt keine Analyse- oder Marketing-Cookies ein und erstellt keine Nutzungsprofile. Cloudflare kann im Einzelfall technisch notwendige Cookies oder vergleichbare Informationen für Sicherheitsfunktionen einsetzen. Soweit dabei Informationen auf Deinem Endgerät gespeichert oder ausgelesen werden, erfolgt dies nach § 25 Absatz 2 Nummer 2 TDDDG; die anschließende Verarbeitung stützt sich auf Artikel 6 Absatz 1 Buchstabe f DSGVO. Cloudflare stellt technische und überwiegend aggregierte Betriebs- und Sicherheitsstatistiken bereit. Die freiwillige lokale Speicherung einzelner Spiele wird im jeweiligen Spielabschnitt beschrieben.</p></section>
         <section class="page-section" id="spiel">
           <h2>Das Spiel bleibt auf Deinem Gerät</h2>
           <p>Pflanzen, Gartenbesucher, Wellen, Punkte, Münzen und Entscheidungen werden lokal in Deinem Browser berechnet. Es gibt keinen Spielserver, keine Anmeldung, keine öffentlich geführte Bestenliste und keine Übermittlung Deiner Spielzüge an Mario, GitHub oder einen KI-Dienst.</p>
@@ -134,25 +120,21 @@ export const pages = [
         </section>
         <section class="page-section">
           <h2>Externe Links und Kontaktaufnahme</h2>
-          <p>Externe Weblinks öffnen in einem neuen Tab ohne Übermittlung der Herkunftsadresse durch die Linkattribute und die Seitenrichtlinie. Der fremde Dienst wird erst beim bewussten Folgen des Links kontaktiert. E-Mail- und Telefonlinks öffnen Deine dafür gewählte Anwendung.</p>
-          <p>Wenn Du Mario per E-Mail, Telefon oder Post kontaktierst, verarbeitet er die von Dir mitgeteilten Daten zur Bearbeitung Deiner Anfrage. Dazu können Name, Kontakt- oder Adressdaten und der Nachrichteninhalt gehören. Grundlage gewöhnlicher Anfragen ist Artikel 6 Absatz 1 Buchstabe f DSGVO; bei vorvertraglichen oder vertraglichen Anfragen kann Buchstabe b, bei gesetzlichen Aufbewahrungspflichten Buchstabe c gelten.</p>
+          <p>Externe Weblinks öffnen in einem neuen Tab ohne Übermittlung der Herkunftsadresse durch die Linkattribute und die Seitenrichtlinie. Der fremde Dienst wird erst beim bewussten Folgen des Links kontaktiert. E-Mail-Links öffnen Deine dafür gewählte Anwendung.</p>
+          <p>Wenn Du Mario per E-Mail, Kontaktformular oder Post kontaktierst, verarbeitet er die von Dir mitgeteilten Daten zur Bearbeitung Deiner Anfrage. Dazu können Name, Kontakt- oder Adressdaten und der Nachrichteninhalt gehören. Grundlage gewöhnlicher Anfragen ist Artikel 6 Absatz 1 Buchstabe f DSGVO; bei vorvertraglichen oder vertraglichen Anfragen kann Buchstabe b, bei gesetzlichen Aufbewahrungspflichten Buchstabe c gelten.</p>
           <p>Kommunikationsanbieter erhalten die für die Zustellung notwendigen Informationen. Der Websitecode leitet Anfragen nicht automatisch an eine KI weiter. Informationen werden nur so lange aufbewahrt, wie sie für die Anfrage, gesetzliche Pflichten oder die Rechtsverteidigung erforderlich sind.</p>
-          <h3>Postempfang in der Schweiz</h3>
-          <p>JL Consulting Group GmbH nimmt Post an der veröffentlichten Schweizer Adresse entgegen. Weiterleitung und gegebenenfalls beauftragte Digitalisierung richten sich nach der vereinbarten Dienstleistung; eine Digitalisierung kann den Nachrichteninhalt umfassen. Die Postadresse verlagert den Wohnsitz des Verantwortlichen nicht in die Schweiz. Für die Schweiz besteht, soweit anwendbar, ein Angemessenheitsbeschluss der Europäischen Kommission nach Artikel 45 DSGVO.</p>
+          <h3>Postalische Kontaktaufnahme</h3><p>Für die Annahme, Zuordnung, Digitalisierung und Weiterleitung der Post nutzt Mario die Autorenglück UG (haftungsbeschränkt), Albert-Einstein-Str. 47, 02977 Hoyerswerda, Deutschland. Autorenglück nimmt Postsendungen an die veröffentlichte Zustellanschrift entgegen und digitalisiert Briefe im Rahmen des aktivierten Briefscan-Services. Die weitere Behandlung der Originale richtet sich nach Marios Vorgaben. Dabei werden Absender-, Empfänger- und Sendungsdaten sowie die Inhalte der digitalisierten Briefe verarbeitet.</p><p>Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe f DSGVO. Die berechtigten Interessen liegen in einer zuverlässigen postalischen Erreichbarkeit, dem Schutz der privaten Wohnanschrift und der Bearbeitung Deiner Anliegen. Bei vertraglichen oder vorvertraglichen Anfragen gilt Artikel 6 Absatz 1 Buchstabe b DSGVO.</p><p>Für die Speicherung und Bereitstellung digitalisierter Post sowie die zugehörigen Benachrichtigungen nutzt Autorenglück nach eigenen Angaben Dienste der Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Schweiz. Die Digitalisate werden nach Angaben von Autorenglück Ende-zu-Ende-verschlüsselt auf Servern in der Schweiz gespeichert und über einen zugangsgeschützten Link bereitgestellt, der Mario per E-Mail zugesandt wird. Die damit verbundene Übermittlung personenbezogener Daten in die Schweiz stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission gemäß Artikel 45 Absatz 1 DSGVO.</p><p>Mario speichert die zur Bearbeitung Deiner Anfrage erforderlichen Daten, bis das Anliegen abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten oder berechtigten Interessen an einer weiteren Speicherung, insbesondere zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen, entgegenstehen. Nach Angaben von Autorenglück werden die dort gespeicherten Digitalisate für die Dauer des Vertragsverhältnisses vorgehalten und nach dessen Beendigung nach Marios Wahl herausgegeben oder gelöscht. Weitere Informationen enthalten die <a href="https://xn--autorenglck-1hb.de/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Autorenglück</a> und die <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Proton</a>.</p>
         </section>
+<section id="kontaktaufnahme"><h2>Kontaktformular und E-Mail</h2><p>Wenn Du Mario per E-Mail oder über das Kontaktformular im Impressum kontaktierst, verarbeitet er die von Dir übermittelten Daten, um Deine Anfrage zu beantworten. Im Formular sind Deine E-Mail-Adresse und Deine Nachricht erforderlich; Dein Name ist freiwillig. Ohne geeignete Kontaktdaten kann Mario Dir nicht antworten.</p><p>Das Formular übermittelt Deine Angaben erst beim Absenden an Cloudflare Workers. Der E-Mail-Dienst von Cloudflare stellt die Nachricht an party@marioobst.com zu. Die weitere Zustellung und Speicherung erfolgt bei den beteiligten E-Mail-Anbietern und in Marios Postfach. Eine zusätzliche Speicherung der Nachrichten in einer Website-Datenbank erfolgt nicht. Es gibt keine automatische Weiterleitung an einen KI-Dienst und keine automatische Antwort an die eingegebene Adresse.</p><p>Zum Schutz vor missbräuchlichen Einsendungen wird aus der technischen IP-Adresse ein Hashwert für kurzlebige Anfragezähler gebildet. Die Cloudflare-Begrenzung verwendet ein Zeitfenster von 60 Sekunden; der Anwendungscode führt dafür keine dauerhafte IP-Liste oder Besucherdatenbank. Das Formular verwendet keine Cookies, kein Tracking und keinen externen CAPTCHA-Dienst. Informationen zum Anbieter Cloudflare und zu möglichen Übermittlungen in Drittländer stehen im Abschnitt Hosting.</p><p>Rechtsgrundlage ist Artikel 6 Absatz 1 Buchstabe b DSGVO, soweit es um vorvertragliche oder vertragliche Anfragen geht, andernfalls Artikel 6 Absatz 1 Buchstabe f DSGVO mit dem berechtigten Interesse an der Bearbeitung Deiner Anfrage und dem Schutz vor Missbrauch. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten oder berechtigten Interessen an einer weiteren Speicherung, insbesondere zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen, entgegenstehen.</p></section><section><h2>Datenschutzaufsicht in Thüringen</h2><p>Thüringer Landesbeauftragter für den Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt. Aktuelle Kontaktmöglichkeiten findest Du auf der <a href="https://www.tlfdi.de/" target="_blank" rel="noopener noreferrer">Website des TLfDI</a>.</p></section>
         <section class="page-section" id="rechte">
           <h2>Deine Datenschutzrechte</h2>
           <p>Bei Vorliegen der gesetzlichen Voraussetzungen kannst Du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst Du aus Gründen Deiner besonderen Situation Widerspruch einlegen. Eine erteilte Einwilligung kann für die Zukunft widerrufen werden; die frühere rechtmäßige Verarbeitung bleibt davon unberührt.</p>
           <p>Wende Dich dafür an Mario über die oben genannten Kontaktdaten. Du kannst Dich auch bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Deinem gewöhnlichen Aufenthaltsort, Arbeitsplatz oder am Ort des vermuteten Verstoßes. Obstgartenwache trifft keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung.</p>
-          <h3>Datenschutzaufsicht in Thüringen</h3>
-          <p>Ein Ansprechpartner ist der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit (TLfDI).</p>
-          <p>Postanschrift: Postfach 900455, 99107 Erfurt<br>Besucheranschrift: Häßlerstraße 8, 99096 Erfurt<br>Telefon: <a href="tel:+49361573112900">+49 361 57-3112900</a><br>E-Mail: <a href="mailto:poststelle@datenschutz.thueringen.de">poststelle@datenschutz.thueringen.de</a></p>
-          <p><a href="https://www.tlfdi.de/" ${external}>Website des TLfDI</a></p>
-        </section>
+          </section>
         <section class="page-section">
           <h2>Aktualisierungen</h2>
           <p>Diese Hinweise werden angepasst, wenn Funktionen, Hosting oder Datenflüsse geändert werden. Suchmaschinen können öffentliche Spiel- und Informationsseiten unabhängig davon entdecken, abrufen und archivieren. Lokaler Gartenfortschritt gehört nicht zu diesen öffentlichen Seiten.</p>
-          <p>Stand: 28. November 2026.</p>
+          <p>Stand: 10. Dezember 2026.</p>
         </section>
       </div>`
   },
