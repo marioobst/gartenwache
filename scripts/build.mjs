@@ -8,7 +8,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const dest=path.join(root,'dist');await mkdir(dest,{recursive:true});
 export const origin=process.env.SITE_ORIGIN||'https://obst.party/obstgartenwache';
 const basePath=new URL(origin).pathname.replace(/\/$/,'');
-const scopeHtml=html=>html.replace(/(\b(?:href|src)=")\/(?!\/)([^"]*)"/g,(_,start,tail)=>start+basePath+(tail?'/'+tail:'')+'"');
+const scopeHtml=html=>html.replace(/(\b(?:href|src|action)=")\/(?!\/)([^"]*)"/g,(_,start,tail)=>start+basePath+(tail?'/'+tail:'')+'"');
 const repository='https://github.com/marioobst/gartenwache';
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const imageInfo=JSON.parse(await readFile(path.join(root,'assets/image-info.json'),'utf8'));
@@ -29,19 +29,19 @@ async function page({slug,title,description,body,ogImage='obstgartenwache-cover.
 <body${game?' class="game-page"':''}><a href="#main" class="skip-link">Zum Inhalt</a><header class="site-header"><a class="brand" href="/" aria-label="Obstgartenwache – zum Spiel"><span class="brand-mark" aria-hidden="true">✺</span>Obstgartenwache</a><nav class="header-links" aria-label="Hauptnavigation"><a href="https://obst.party/">Alle Spiele</a><a href="/mario-und-aik">Mario &amp; Aik</a><a href="/quellen">Entstehung</a><div class="header-tools">${game?'<button class="header-tool" type="button" id="sound-toggle" aria-label="Ton einschalten" aria-pressed="false"><span class="sound-symbol" aria-hidden="true">♪</span><span class="tool-label">Ton</span></button>':''}<button class="header-tool" type="button" id="share-open" aria-label="Diese Seite teilen">${shareIcon}<span class="tool-label">Teilen</span></button><button class="header-tool" type="button" id="settings-open" aria-label="Einstellungen öffnen"><span aria-hidden="true">⚙</span></button></div></nav></header><nav class="portal-path" aria-label="Spieleübersicht"><a href="https://obst.party/">obst.party · Alle Spiele</a><span aria-hidden="true">/</span><span>Obstgartenwache</span></nav>
 ${game?body:'<main id="main" class="content-shell">'+body+'</main>'}
 ${footer()}${sharedDialogs}<noscript><p class="content-shell">Das Spiel, Einstellungen und Teilen benötigen JavaScript. Impressum, Datenschutz und die Informationen zu Mario &amp; Aik sind auch ohne JavaScript lesbar.</p></noscript></body></html>`;
-  await writeFile(path.join(dest,slug?slug+'.html':'index.html'),scopeHtml(html));
+  await writeFile(path.join(dest,slug?slug+'.html':'index.html'),scopeHtml(html.replace('</head>',slug==='impressum'?"<link rel=\"stylesheet\" href=\"/contact.css\"><script src=\"/contact.js\" defer></script></head>":'</head>')));
 }
 await page({slug:'',title:'Obstgartenwache',description:'Beschütze Deinen Garten mit Sonnenblumen, Lavendel, Wasser und Bienen. Drei Gärten, 30 Wellen und Dein eigener Plan. Kostenlos im Browser – auch auf dem Handy.',game:true,body:await readFile(path.join(root,'src/game.html'),'utf8')});
 for(const p of pages)await page(p);
 await page({slug:'404',title:'Hier wächst noch nichts',description:'Diese Seite gibt es in Obstgartenwache nicht.',ogImage:'garden-art.webp',body:'<section class="page-hero"><p class="eyebrow">EIN KLEINER UMWEG</p><h1>Hier wächst noch nichts.</h1><p>Dieser Weg führt gerade ins Grüne. Dein Garten wartet auf der Spielseite.</p><a class="primary-button" href="/">Zurück in den Garten</a></section>'});
-for(const filename of ['engine.js','render.js','storage.js','site.js','game.js','styles.css','footer.css'])await cp(path.join(root,'src',filename),path.join(dest,filename));
+for(const filename of ['contact.js','contact.css','engine.js','render.js','storage.js','site.js','game.js','styles.css','footer.css'])await cp(path.join(root,'src',filename),path.join(dest,filename));
 for(const filename of await readdir(path.join(root,'assets')))if(/\.(webp|jpg)$/.test(filename))await cp(path.join(root,'assets',filename),path.join(dest,filename));
 await writeFile(path.join(dest,'_headers'),`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' ${[...new Set(hashes)].join(' ')}; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' ${[...new Set(hashes)].join(' ')}; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
   Cache-Control: no-cache
 `);
 await writeFile(path.join(dest,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);

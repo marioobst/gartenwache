@@ -24,6 +24,6 @@ for(const file of files.filter(x=>x.endsWith('.html'))){
 for(const file of files)assert.ok((await stat(path.join(root,file))).size<2*1024*1024,`${file}: individual asset budget`);
 const runtime=await Promise.all(['game.js','engine.js','render.js','site.js','storage.js'].map(file=>readFile(path.join(root,file),'utf8')));
 assert.ok(runtime.every(js=>!/(?:fetch\(|XMLHttpRequest|sendBeacon|WebSocket\()/.test(js)),'no game telemetry or external API');
-assert.ok(headers.includes("connect-src 'none'"),'network policy');
+assert.ok(headers.includes("connect-src 'self'"),'network policy');
 const deployment=JSON.parse(await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8'));assert.equal(deployment.workers_dev,false,'no public workers.dev route');assert.equal(deployment.preview_urls,false,'no version preview URLs');
 console.log(`Verified ${checked} HTML pages: local links, metadata, JSON-LD/CSP hashes, IDs, alt text, asset budgets and local-only runtime.`);
